@@ -6,9 +6,9 @@
   @apply aspect-square min-w-6 min-h-6 flex items-center justify-center;
 }
 
-.checker-shadow {
+/* .checker-shadow {
   box-shadow: 0px 3px 1px rgba(0, 0, 0, 0.7);
-}
+} */
 
 @media (orientation: portrait) {
   .board-areas {

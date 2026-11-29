@@ -135,12 +135,12 @@ export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
 
   if (cell.piece.includes('genericPiece')) {
     if (game === 'reversi') {
-      return `${cell.pieceType === 'one' ? 'bg-white' : 'bg-stone-950'} relative w-[70%] h-[70%] rounded-full checker-shadow`;
+      return `${cell.pieceType === 'one' ? 'bg-white' : 'bg-stone-950'} relative w-[70%] h-[70%] rounded-full`;
     }
     if (game === 'go') {
-      return `${cell.pieceType === 'one' ? 'bg-stone-950' : 'bg-stone-50'} relative z-10 w-[78%] h-[78%] rounded-full checker-shadow`;
+      return `${cell.pieceType === 'one' ? 'bg-stone-950' : 'bg-stone-50'} relative z-10 w-[78%] h-[78%] rounded-full`;
     }
-    return `${cell.pieceType.includes('one') ? 'bg-rose-400' : 'bg-stone-600'} relative w-[60%] h-[60%] rounded-full checker-shadow`;
+    return `${cell.pieceType.includes('one') ? 'checker-p2' : 'checker-p1'} checker-piece`;
   }
   return `${cell.pieceType === 'one' ? 'text-stone-800' : 'text-stone-50'} piece__size select-none [text-shadow:2px_2px_4px_rgba(0,0,0,0.3)]`;
 };

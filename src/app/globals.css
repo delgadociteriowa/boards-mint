@@ -2,6 +2,7 @@
 @import './styles/theme.css';
 @import './styles/nav.css';
 @import './styles/board.css';
+@import './styles/checkers.css';
 @import './styles/reversi.css';
 @import './styles/tictactoe.css';
 @import './styles/go.css';
