@@ -30,7 +30,18 @@
 
 
 
-
+- Posicionamiento de las piezas de descarte.
+- cerrar menu al llegar a una pagina.
+- mensaje al borrar tablero.
+- formulario de registro con useForm
+- Rey en checkers.
+- boton piezas en reversi y go.
+- go pequeño
+- mejorar look
+- musica de fondo.
+- ojo base de datos
+- ojo registro.
+- ojo online.
 
 
 

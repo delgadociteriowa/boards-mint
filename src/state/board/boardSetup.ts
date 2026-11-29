@@ -246,8 +246,8 @@ const targetedPieceGrid = (
 ): Grid => {
   console.log('targetedPieceGrid');
   // bench one
-  const benchOneFree = currentGrid[0]
-    .concat([...currentGrid[1], ...currentGrid[10], ...currentGrid[11]])
+  const benchOneFree = currentGrid[1]
+    .concat([...currentGrid[0], ...currentGrid[10], ...currentGrid[11]])
     .find((cell) => cell.piece === '');
   if (benchOneFree === undefined) return currentGrid;
   const [benchOneRow, benchOneCol] = benchOneFree.id
@@ -257,7 +257,7 @@ const targetedPieceGrid = (
 
   // bench two
   const benchTwoFree = currentGrid[10]
-    .concat([...currentGrid[11], ...currentGrid[0], ...currentGrid[1]])
+    .concat([...currentGrid[11], ...currentGrid[1], ...currentGrid[0]])
     .find((cell) => cell.piece === '');
   if (benchTwoFree === undefined) return currentGrid;
   const [benchTwoRow, benchTwoCol] = benchTwoFree.id
