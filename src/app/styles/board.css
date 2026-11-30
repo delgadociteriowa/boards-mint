@@ -1,5 +1,5 @@
 .board-ui {
-  @apply grid w-[90%] rounded-2xl overflow-hidden mt-2 mb-4 mx-auto landscape:w-[75%] shadow-md;
+  @apply grid w-[96%] rounded-2xl overflow-hidden mt-2 mb-4 mx-auto landscape:w-[72%] shadow-md;
 }
 
 .board-ui-general {

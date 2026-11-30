@@ -1,5 +1,5 @@
 .toolsbar-main {
-  @apply flex flex-wrap justify-center md:justify-start md:flex-nowrap gap-4 md:gap-2 w-[90%] mb-14 landscape:w-[75%] mx-auto;
+  @apply flex flex-wrap justify-center md:justify-start md:flex-nowrap gap-4 md:gap-2 w-[90%] mb-14 landscape:w-[68%] mx-auto;
 }
 
 .toolsbar-btn {

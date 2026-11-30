@@ -21,7 +21,7 @@ const Navigation = () => {
         className='mr-auto font-brand text-2xl text-stone-600 no-underline z-40'
       >
         ♞BOARDS-NOW{' '}
-        <span className='inline font-texts ml-2 uppercase tracking-[2px] text-stone-600 text-[1rem] font-bold'>
+        <span className='inline font-texts ml-1 uppercase tracking-[1px] text-stone-600 text-[.75rem] font-semibold'>
           {selectedGame}
         </span>
       </Link>
