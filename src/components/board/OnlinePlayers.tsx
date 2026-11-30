@@ -12,7 +12,7 @@ const BoardSocketPlayers = () => {
     socketGuest.length > 7 ? `${socketGuest.slice(0, 7)}...` : socketGuest;
 
   return (
-    <div className='flex items-center w-[90%] landscape:w-[75%] mx-auto h-6 px-4'>
+    <div className='flex items-center w-[90%] landscape:w-[70%] mx-auto h-6 px-4'>
       {socketActive && (
         <>
           <div className='flex-1 flex justify-start'>
