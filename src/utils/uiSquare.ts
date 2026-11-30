@@ -9,8 +9,8 @@ interface ColorsType {
 }
 
 const gameColors: ColorsType = {
-  chess: ['bg-teal-900', 'bg-teal-700', 'bg-teal-500', 'bg-teal-300'],
-  checkers: ['bg-cyan-900', 'bg-cyan-700', 'bg-cyan-500', 'bg-cyan-300'],
+  chess: ['bg-teal-900', 'bg-teal-900/60', 'bg-teal-600', 'bg-teal-200'],
+  checkers: ['bg-cyan-900', 'bg-cyan-900/60', 'bg-cyan-600', 'bg-cyan-200'],
   reversi: [
     'bg-emerald-700',
     'bg-emerald-600',
@@ -29,15 +29,15 @@ const gameColors: ColorsType = {
 const gameColorsHover: ColorsType = {
   chess: [
     'hover:bg-teal-800',
-    'hover:bg-teal-600',
-    'hover:bg-teal-400',
-    'hover:bg-teal-200',
+    'hover:bg-teal-800/60',
+    'hover:bg-teal-500',
+    'hover:bg-teal-100',
   ],
   checkers: [
     'hover:bg-cyan-800',
-    'hover:bg-cyan-600',
-    'hover:bg-cyan-400',
-    'hover:bg-cyan-200',
+    'hover:bg-cyan-800/60',
+    'hover:bg-cyan-500',
+    'hover:bg-cyan-100',
   ],
   reversi: [
     'hover:bg-emerald-800',
