@@ -1,15 +1,19 @@
-.board__ui {
+.board-ui {
   @apply grid w-[90%] rounded-2xl overflow-hidden mt-2 mb-4 mx-auto landscape:w-[75%] shadow-md;
 }
 
+.board-ui-general {
+  @apply gap-px;
+}
+
 .board-bg-chess {
-  @apply bg-teal-500;
+  @apply bg-teal-700/80;
 }
 .board-bg-checkers {
-  @apply bg-cyan-500;
+  @apply bg-cyan-700/80;
 }
 .board-bg-reversi {
-  @apply bg-emerald-500;
+  @apply bg-emerald-700/80;
 }
 
 .square-base {
@@ -19,7 +23,7 @@
 .square-beautify {
   position: relative;
   isolation: isolate;
-  border-radius: 5px;
+  border-radius: 3px;
   overflow: hidden;
 }
 

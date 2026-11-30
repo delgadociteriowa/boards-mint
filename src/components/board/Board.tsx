@@ -20,11 +20,11 @@ const Board = ({
   return (
     <div
       className={`
-        board__ui
-        ${selectedGame === 'chess' ? 'board-bg-chess board-areas' : ''}
-        ${selectedGame === 'checkers' ? 'board-bg-checkers board-areas' : ''}
-        ${selectedGame === 'reversi' ? 'board-bg-reversi board-areas-reversi' : ''}
-        ${selectedGame === 'tic-tac-toe' ? 'board-areas-tictactoe' : ''}
+        board-ui
+        ${selectedGame === 'chess' ? 'board-ui-general board-bg-chess board-areas' : ''}
+        ${selectedGame === 'checkers' ? 'board-ui-general board-bg-checkers board-areas' : ''}
+        ${selectedGame === 'reversi' ? 'board-ui-general board-bg-reversi board-areas-reversi' : ''}
+        ${selectedGame === 'tic-tac-toe' ? 'board-ui-general board-areas-tictactoe' : ''}
         ${selectedGame === 'go' ? 'board-areas-go' : ''} `}
     >
       {gameGrid.map((row) =>
