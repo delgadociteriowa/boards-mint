@@ -14,8 +14,7 @@ interface BoardSquareProps {
   cell: Square;
   squareStyle: string;
   pieceStyle: string;
-  isChess: boolean;
-  isTicTacToe: boolean;
+  selectedGame: string;
   onClickPiece: (cell: Square) => void;
 }
 
@@ -23,16 +22,18 @@ const BoardSquare = ({
   cell,
   squareStyle,
   pieceStyle,
-  isChess,
-  isTicTacToe,
+  selectedGame,
   onClickPiece,
 }: BoardSquareProps) => {
   const chessIconProps = { className: pieceStyle, strokeWidth: 1.75 };
+  const isTicTacToe = selectedGame === 'tic-tac-toe';
+  const isChess = selectedGame === 'chess';
+  const isGo = selectedGame === 'go';
 
   return (
     <div
       data-testid={cell.id}
-      className={`square-base ${squareStyle}`}
+      className={`square-base ${!isGo && 'square-beautify'} ${squareStyle}`}
       style={{ gridArea: cell.id }}
       onClick={() => onClickPiece(cell)}
     >

@@ -21,9 +21,9 @@ const Board = ({
     <div
       className={`
         board__ui
-        ${selectedGame === 'chess' ? 'board-areas' : ''}
-        ${selectedGame === 'checkers' ? 'board-areas' : ''}
-        ${selectedGame === 'reversi' ? 'board-areas-reversi' : ''}
+        ${selectedGame === 'chess' ? 'board-bg-chess board-areas' : ''}
+        ${selectedGame === 'checkers' ? 'board-bg-checkers board-areas' : ''}
+        ${selectedGame === 'reversi' ? 'board-bg-reversi board-areas-reversi' : ''}
         ${selectedGame === 'tic-tac-toe' ? 'board-areas-tictactoe' : ''}
         ${selectedGame === 'go' ? 'board-areas-go' : ''} `}
     >
@@ -37,8 +37,7 @@ const Board = ({
               cell={cell}
               squareStyle={squareStyle}
               pieceStyle={pieceStyle}
-              isChess={selectedGame === 'chess'}
-              isTicTacToe={selectedGame === 'tic-tac-toe'}
+              selectedGame={selectedGame}
               onClickPiece={handleClickSqr}
             />
           );
