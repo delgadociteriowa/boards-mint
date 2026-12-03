@@ -36,3 +36,19 @@
 .checker-p2 {
   background: radial-gradient(circle at 35% 30%, #fda4af, #e11d48);
 }
+
+.checkers-square-color-even {
+  background-color: #e43838;
+}
+
+.checkers-square-color-odd {
+  background-color: #6b1717;
+}
+
+.checkers-square-color-even:hover {
+  background-color: #f33e3e;
+}
+
+.checkers-square-color-odd:hover {
+  background-color: #8a1f1f;
+}

@@ -1,3 +1,11 @@
+.go-square-color {
+  background-color: #ddbb83;
+}
+
+.go-square-color:hover {
+  background-color: #cda66c;
+}
+
 .board-areas-go {
   grid-template-columns: repeat(19, minmax(0, 1fr));
   grid-template-areas: none;

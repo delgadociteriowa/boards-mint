@@ -1,57 +1,13 @@
 import { SelectedGame, Square } from '@/types/board';
 
-interface ColorsType {
-  chess: string[];
-  checkers: string[];
-  reversi: string[];
-  'tic-tac-toe': string[];
-  go: string[];
-}
-
-const gameColors: ColorsType = {
-  chess: ['bg-teal-900', 'bg-teal-900/60', 'bg-teal-600', 'bg-teal-200'],
-  checkers: ['bg-cyan-900', 'bg-cyan-900/60', 'bg-cyan-600', 'bg-cyan-200'],
-  reversi: [
-    'bg-emerald-700',
-    'bg-emerald-600',
-    'bg-emerald-700',
-    'bg-emerald-600',
-  ],
-  'tic-tac-toe': [
-    'bg-stone-200',
-    'bg-stone-300',
-    'bg-stone-200',
-    'bg-stone-300',
-  ],
-  go: ['bg-amber-200'],
-};
-
-const gameColorsHover: ColorsType = {
-  chess: [
-    'hover:bg-teal-800',
-    'hover:bg-teal-800/60',
-    'hover:bg-teal-500',
-    'hover:bg-teal-100',
-  ],
-  checkers: [
-    'hover:bg-cyan-800',
-    'hover:bg-cyan-800/60',
-    'hover:bg-cyan-500',
-    'hover:bg-cyan-100',
-  ],
-  reversi: [
-    'hover:bg-emerald-800',
-    'hover:bg-emerald-700',
-    'hover:bg-emerald-800',
-    'hover:bg-emerald-700',
-  ],
-  'tic-tac-toe': [
-    'hover:bg-stone-300',
-    'hover:bg-stone-400',
-    'hover:bg-stone-300',
-    'hover:bg-stone-400',
-  ],
-  go: ['hover:bg-amber-300'],
+const squareColors = {
+  chessEven: 'chess-square-color-even',
+  chessOdd: 'chess-square-color-odd',
+  checkersEven: 'checkers-square-color-even',
+  checkersOdd: 'checkers-square-color-odd',
+  reversi: 'reversi-square-color',
+  tictactoe: 'tictactoe-square-color',
+  go: 'go-square-color',
 };
 
 export const createSquareStyle = (
@@ -59,52 +15,60 @@ export const createSquareStyle = (
   game: SelectedGame,
   secondPhase: boolean,
 ): string => {
-  if (game === '') return '';
-
   const [row, col] = cell.id.replace('sqr', '').split('-');
-  const selectedGameSet = gameColors[game];
-  const selectedGameHoverSet = gameColorsHover[game];
 
   let color = '';
+
   let pointer = '';
 
   if (cell.selected) {
     color = 'bg-slate-400 hover:bg-slate-500';
   } else if (game === 'go') {
-    color = `${selectedGameSet[0]} ${selectedGameHoverSet[0]}`;
-  } else if (game === 'reversi' || game === 'tic-tac-toe') {
-    const colorIndex = (Number(row) + Number(col)) % 2;
-    color = `${selectedGameSet[colorIndex]} ${selectedGameHoverSet[colorIndex]}`;
-  } else {
-    if (row === '0' || row === '11') {
-      color =
-        Number(col) % 2 === 0
-          ? `${selectedGameSet[1]} ${selectedGameHoverSet[1]}`
-          : `${selectedGameSet[0]} ${selectedGameHoverSet[0]}`;
+    color = `${squareColors.go}`;
+  } else if (game === 'reversi') {
+    color = `${squareColors.reversi}`;
+  } else if (game === 'tic-tac-toe') {
+    color = `${squareColors.tictactoe}`;
+  } else if (game === 'chess') {
+    if (row === '0' || row === '1' || row === '10' || row === '11') {
+      color = 'discard-square-color';
     }
-
-    if (row === '1' || row === '10') {
-      color =
-        Number(col) % 2 === 0
-          ? `${selectedGameSet[0]} ${selectedGameHoverSet[0]}`
-          : `${selectedGameSet[1]} ${selectedGameHoverSet[1]}`;
-    }
-
+    // colores de el espacio de juego.
     if (Number(row) >= 2 && Number(row) <= 9) {
       if (Number(row) % 2 === 0) {
         color =
           Number(col) % 2 === 0
-            ? `${selectedGameSet[3]} ${selectedGameHoverSet[3]}`
-            : `${selectedGameSet[2]} ${selectedGameHoverSet[2]}`;
+            ? `${squareColors.chessEven}`
+            : `${squareColors.chessOdd}`;
       } else {
         color =
           Number(col) % 2 === 0
-            ? `${selectedGameSet[2]} ${selectedGameHoverSet[2]}`
-            : `${selectedGameSet[3]} ${selectedGameHoverSet[3]}`;
+            ? `${squareColors.chessOdd}`
+            : `${squareColors.chessEven}`;
+      }
+    }
+  } else if (game === 'checkers') {
+    console.log('HOLA CHECKERS');
+    if (row === '0' || row === '1' || row === '10' || row === '11') {
+      color = 'discard-square-color';
+    }
+    // colores de el espacio de juego.
+    if (Number(row) >= 2 && Number(row) <= 9) {
+      if (Number(row) % 2 === 0) {
+        color =
+          Number(col) % 2 === 0
+            ? `${squareColors.checkersEven}`
+            : `${squareColors.checkersOdd}`;
+      } else {
+        color =
+          Number(col) % 2 === 0
+            ? `${squareColors.checkersOdd}`
+            : `${squareColors.checkersEven}`;
       }
     }
   }
 
+  // acá se decide el pointer
   if (
     game === 'reversi' ||
     game === 'tic-tac-toe' ||
@@ -116,10 +80,12 @@ export const createSquareStyle = (
     pointer = cell.piece ? 'cursor-pointer' : '';
   }
 
+  // se retorna el color y el pointer, cuando se puede retornar solo el color y en otra el pointer
   let squareStyle = `${color} ${pointer}`;
   return squareStyle;
 };
 
+// crea el estilo de cada pieza del grid
 export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
   if (game === 'chess') {
     return `w-[75%] h-[75%] ${
@@ -142,5 +108,6 @@ export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
     }
     return `${cell.pieceType.includes('one') ? 'checker-p2' : 'checker-p1'} checker-piece`;
   }
+
   return `${cell.pieceType === 'one' ? 'text-stone-800' : 'text-stone-50'} piece__size select-none [text-shadow:2px_2px_4px_rgba(0,0,0,0.3)]`;
 };

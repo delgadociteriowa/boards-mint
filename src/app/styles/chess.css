@@ -1,3 +1,15 @@
-.chess-square-1 {
-  background-color: #115e59;
+.chess-square-color-even {
+  background-color: #5e3011;
+}
+
+.chess-square-color-odd {
+  background-color: #bb977f;
+}
+
+.chess-square-color-even:hover {
+  background-color: #924b1c;
+}
+
+.chess-square-color-odd:hover {
+  background-color: #dfb69a;
 }

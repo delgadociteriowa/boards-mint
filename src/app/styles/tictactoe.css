@@ -1,3 +1,11 @@
+.tictactoe-square-color {
+  background-color: #f5eec5;
+}
+
+.tictactoe-square-color:hover {
+  background-color: #cec8a8;
+}
+
 .board-areas-tictactoe {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
