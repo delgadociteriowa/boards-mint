@@ -89,7 +89,7 @@ export const createSquareStyle = (
 export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
   if (game === 'chess') {
     return `w-[75%] h-[75%] ${
-      cell.pieceType === 'one' ? 'text-stone-800' : 'text-stone-50'
+      cell.pieceType === 'one' ? 'chess-piece-black' : 'chess-piece-white'
     } drop-shadow-sm`;
   }
 

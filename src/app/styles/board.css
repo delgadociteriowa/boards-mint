@@ -7,7 +7,7 @@
 }
 
 .board-bg-chess {
-  @apply bg-teal-700/80;
+  background-color: #101820;
 }
 .board-bg-checkers {
   @apply bg-cyan-700/80;
@@ -48,11 +48,11 @@
 }
 
 .discard-square-color {
-  background-color: #3d3d3d;
+  background-color: #344554;
 }
 
 .discard-square-color:hover {
-  background-color: rgb(117, 117, 117);
+  background-color: #526a7d;
 }
 
 /* .checker-shadow {

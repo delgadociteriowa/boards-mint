@@ -38,17 +38,17 @@
 }
 
 .checkers-square-color-even {
-  background-color: #e43838;
+  background-color: #e11d48;
 }
 
 .checkers-square-color-odd {
-  background-color: #6b1717;
+  background-color: #fecdd3;
 }
 
 .checkers-square-color-even:hover {
-  background-color: #f33e3e;
+  background-color: #f43f5e;
 }
 
 .checkers-square-color-odd:hover {
-  background-color: #8a1f1f;
+  background-color: #ffe4e6;
 }
