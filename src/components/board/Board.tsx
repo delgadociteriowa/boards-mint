@@ -21,9 +21,9 @@ const Board = ({
     <div
       className={`
         board-ui
-        ${selectedGame === 'chess' ? 'board-ui-general board-bg-chess board-areas' : ''}
-        ${selectedGame === 'checkers' ? 'board-ui-general board-bg-checkers board-areas' : ''}
-        ${selectedGame === 'reversi' ? 'board-ui-general board-bg-reversi board-areas-reversi' : ''}
+        ${selectedGame === 'chess' ? 'board-ui-general chess-bg-color board-areas' : ''}
+        ${selectedGame === 'checkers' ? 'board-ui-general checkers-bg-color board-areas' : ''}
+        ${selectedGame === 'reversi' ? 'board-ui-general reversi-bg-color board-areas-reversi' : ''}
         ${selectedGame === 'tic-tac-toe' ? 'board-ui-general board-areas-tictactoe' : ''}
         ${selectedGame === 'go' ? 'board-areas-go' : ''} `}
     >

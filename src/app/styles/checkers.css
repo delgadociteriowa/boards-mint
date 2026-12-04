@@ -1,5 +1,5 @@
 .checker-piece {
-  @apply relative w-[64%] h-[64%] rounded-full cursor-pointer select-none;
+  @apply relative w-[70%] h-[70%] rounded-full cursor-pointer select-none;
   @apply transition-all duration-200 ease-out;
 
   box-shadow:
@@ -37,18 +37,27 @@
   background: radial-gradient(circle at 35% 30%, #fda4af, #e11d48);
 }
 
+.checkers-bg-color {
+  @apply bg-cyan-700/80;
+}
+
+.checkers-discard-color {
+  @apply bg-cyan-800/60;
+}
+.checkers-discard-color:hover {
+  @apply bg-cyan-700/60;
+}
+
 .checkers-square-color-even {
-  background-color: #e11d48;
+  @apply bg-cyan-200;
+}
+.checkers-square-color-even:hover {
+  @apply bg-cyan-100;
 }
 
 .checkers-square-color-odd {
-  background-color: #fecdd3;
+  @apply bg-cyan-600;
 }
-
-.checkers-square-color-even:hover {
-  background-color: #f43f5e;
-}
-
 .checkers-square-color-odd:hover {
-  background-color: #ffe4e6;
+  @apply bg-cyan-500;
 }

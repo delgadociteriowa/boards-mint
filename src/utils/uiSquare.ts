@@ -3,8 +3,10 @@ import { SelectedGame, Square } from '@/types/board';
 const squareColors = {
   chessEven: 'chess-square-color-even',
   chessOdd: 'chess-square-color-odd',
+  chessDiscard: 'chess-discard-color',
   checkersEven: 'checkers-square-color-even',
   checkersOdd: 'checkers-square-color-odd',
+  checkersDiscard: 'checkers-discard-color',
   reversi: 'reversi-square-color',
   tictactoe: 'tictactoe-square-color',
   go: 'go-square-color',
@@ -31,7 +33,7 @@ export const createSquareStyle = (
     color = `${squareColors.tictactoe}`;
   } else if (game === 'chess') {
     if (row === '0' || row === '1' || row === '10' || row === '11') {
-      color = 'discard-square-color';
+      color = `${squareColors.chessDiscard}`;
     }
     // colores de el espacio de juego.
     if (Number(row) >= 2 && Number(row) <= 9) {
@@ -48,9 +50,8 @@ export const createSquareStyle = (
       }
     }
   } else if (game === 'checkers') {
-    console.log('HOLA CHECKERS');
     if (row === '0' || row === '1' || row === '10' || row === '11') {
-      color = 'discard-square-color';
+      color = `${squareColors.checkersDiscard}`;
     }
     // colores de el espacio de juego.
     if (Number(row) >= 2 && Number(row) <= 9) {
@@ -101,7 +102,7 @@ export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
 
   if (cell.piece.includes('genericPiece')) {
     if (game === 'reversi') {
-      return `${cell.pieceType === 'one' ? 'bg-white' : 'bg-stone-950'} relative w-[70%] h-[70%] rounded-full`;
+      return `${cell.pieceType === 'one' ? 'reversi-white' : 'reversi-black'} reversi-piece`;
     }
     if (game === 'go') {
       return `${cell.pieceType === 'one' ? 'bg-stone-950' : 'bg-stone-50'} relative z-10 w-[78%] h-[78%] rounded-full`;
