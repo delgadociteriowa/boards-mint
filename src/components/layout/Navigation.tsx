@@ -3,12 +3,14 @@ import { useAppSelector } from '@/state/hooks';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import CloseIcon from '../../assets/icon-close.svg';
 import HamburguerIcon from '../../assets/icon-hamburger.svg';
 import NavigationItem from './NavigationItem';
 
 const Navigation = () => {
   const selectedGame = useAppSelector((state) => state.board.selectedGame);
+  const pathname = usePathname();
   const { data: session } = useSession();
 
   return (
@@ -30,28 +32,33 @@ const Navigation = () => {
           href='/'
           color='text-stone-600 hover:text-stone-800'
           text='home'
+          current={pathname.length === 1 ? true : false}
         />
         <NavigationItem
           href='/games'
           color='text-stone-600 hover:text-stone-800'
           text='games'
+          current={pathname.includes('games') ? true : false}
         />
         <NavigationItem
           href='/info/about'
           color='text-stone-600 hover:text-stone-800'
           text='about'
+          current={pathname.includes('about') ? true : false}
         />
         {!session ? (
           <NavigationItem
             href='/user/login'
             color='text-sky-700 hover:text-sky-500'
             text='login'
+            current={pathname.includes('login') ? true : false}
           />
         ) : (
           <NavigationItem
             href='/user/account'
             color='text-sky-700 hover:text-sky-500'
             text={'account'}
+            current={pathname.includes('account') ? true : false}
           />
         )}
       </ul>
