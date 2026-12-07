@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import CloseIcon from '../../assets/icon-close.svg';
 import HamburguerIcon from '../../assets/icon-hamburger.svg';
 import NavigationItem from './NavigationItem';
@@ -12,11 +13,24 @@ const Navigation = () => {
   const selectedGame = useAppSelector((state) => state.board.selectedGame);
   const pathname = usePathname();
   const { data: session } = useSession();
+  const [openNav, setOpenNav] = useState(false);
+
+  useEffect(() => {
+    setOpenNav(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('no-scroll', openNav);
+
+    return () => {
+      document.documentElement.classList.remove('no-scroll');
+    };
+  }, [openNav]);
 
   return (
     <nav
       id='nav'
-      className='nav w-[90%] my-0 mx-auto max-w-300 py-5 px-0 grid grid-cols-[max-content_max-content] justify-between'
+      className={`${openNav ? 'nav-open' : 'nav-close'} nav w-[90%] my-0 mx-auto max-w-300 py-5 px-0 grid grid-cols-[max-content_max-content] justify-between`}
     >
       <Link
         href='/'
@@ -62,7 +76,10 @@ const Navigation = () => {
           />
         )}
       </ul>
-      <a href='#' className='nav__close place-self-center cursor-pointer z-40'>
+      <button
+        onClick={() => setOpenNav(false)}
+        className='nav__close place-self-center cursor-pointer z-40'
+      >
         <Image
           src={CloseIcon}
           alt='Close icon'
@@ -70,9 +87,9 @@ const Navigation = () => {
           height={20}
           className='block w-5 h-5'
         />
-      </a>
-      <a
-        href='#nav'
+      </button>
+      <button
+        onClick={() => setOpenNav(true)}
         className='nav__hamburguer place-self-center cursor-pointer z-40'
       >
         <Image
@@ -82,7 +99,7 @@ const Navigation = () => {
           height={20}
           className='block w-5 h-5'
         />
-      </a>
+      </button>
     </nav>
   );
 };

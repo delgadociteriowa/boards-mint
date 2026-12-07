@@ -1,14 +1,17 @@
+/* open */
 .nav {
-  --close: none;
-  --hamburguer: block;
-  --transform: translate(-100%);
   grid-template-areas: 'logo active';
 }
-
-.nav:target {
+.nav-open {
   --close: block;
   --hamburguer: none;
   --transform: translate(0);
+}
+/* close */
+.nav-close {
+  --close: none;
+  --hamburguer: block;
+  --transform: translate(-100%);
 }
 
 .nav__links {
@@ -48,7 +51,7 @@
 
 /* Avoid scroll */
 @media (max-width: 767px) {
-  html:has(.nav:target) {
+  html.no-scroll {
     overflow: hidden;
   }
 }
