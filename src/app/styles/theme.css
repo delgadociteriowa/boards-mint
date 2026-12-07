@@ -1,6 +1,6 @@
 @theme inline {
   --font-brand: 'Georgia', 'Times New Roman', serif;
-  --font-texts: 'Arial', 'Tahoma', sans-serif;
+  --font-texts: var(--font-inter), 'Arial', 'Tahoma', sans-serif;
 
   --background-image-hero-chess:
     linear-gradient(180deg, #c4c4c488 0%, #00000081 100%),

@@ -2,9 +2,15 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import AuthProvider from '@/components/user/AuthProvider';
 import { Analytics } from '@vercel/analytics/next';
+import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import './globals.css';
 import Providers from './providers';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
 
 export const metadata: Metadata = {
   title: 'BOARDS | Virtual board games online',
@@ -36,7 +42,7 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
     <AuthProvider>
       <html lang='en'>
         <Providers>
-          <body className='bg-stone-100 font-texts'>
+          <body className={`${inter.variable} bg-stone-100 font-texts`}>
             <Header />
             <main>
               {children}
