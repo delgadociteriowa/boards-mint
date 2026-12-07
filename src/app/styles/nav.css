@@ -45,3 +45,10 @@
     place-content: center start;
   }
 }
+
+/* Avoid scroll */
+@media (max-width: 767px) {
+  html:has(.nav:target) {
+    overflow: hidden;
+  }
+}
