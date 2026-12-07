@@ -1,0 +1,27 @@
+.game-cards-wrapper {
+  @apply py-10 flex flex-wrap justify-start gap-8 w-full mb-4;
+}
+
+.game-card {
+  @apply h-75 p-6 bg-stone-900 rounded-3xl bg-center bg-cover flex flex-col w-62.5 grow shadow-md/30;
+}
+
+.game-card-title {
+  @apply uppercase text-stone-200 tracking-[2px] text-2xl mb-4;
+}
+
+.game-card-link {
+  @apply lowercase
+    block 
+    bg-stone-200/70 
+    hover:bg-stone-200/90 
+    py-4 
+    rounded-full 
+    text-center 
+    no-underline 
+    text-stone-800 
+    text-xl 
+    tracking-[3px] 
+    mt-auto
+    shadow-md/30;
+}

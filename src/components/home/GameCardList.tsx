@@ -13,7 +13,7 @@ interface GameCardListProp {
 
 const GameCardList = ({ list }: GameCardListProp) => {
   return (
-    <div className='py-10 flex flex-wrap justify-start gap-10 w-full mb-4'>
+    <div className='game-cards-wrapper'>
       {list.map((card: GameCard) => (
         <GameCard
           key={card.title}

@@ -29,22 +29,17 @@ const HomeGamesSection = () => {
     },
   ];
   return (
-    <section className='w-[90%] mx-auto max-w-300 py-14 text-stone-600'>
-      <h3 className='text-center text-4xl tracking-[1px] mb-4 text-stone-700'>
-        Play endless classics
-      </h3>
+    <section className='home-games-section'>
+      <h3 className='home-title'>Play endless classics</h3>
       <GameCardList list={games} />
-      <Link
-        href='/games'
-        className='block w-40 bg-sky-600 hover:bg-sky-500 py-3 rounded-full text-center no-underline text-stone-100 text-xl lowercase tracking-[3px] mx-auto shadow-sm'
-      >
+      <Link href='/games' className='home-games-link'>
         more
       </Link>
-      <p className='text-left text-stone-600 leading-relaxed w-full mt-10 px-6'>
+      <p className='home-games-text mt-10'>
         Boards is a totally free virtual board game app and a passion project.
         It is not affiliated with or endorsed by any trademark.
       </p>
-      <p className='text-left text-stone-600 leading-relaxed w-full mt-1 px-6'>
+      <p className='home-games-text mt-1'>
         This site uses{' '}
         <a
           className='text-blue-600 hover:text-blue-500'

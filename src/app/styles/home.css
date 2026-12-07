@@ -1,0 +1,120 @@
+.home-title {
+  @apply text-center text-4xl tracking-[1px] mb-8 text-stone-700;
+}
+
+.home-hero-section {
+  @apply w-[90%]
+    mx-auto
+    max-w-300
+    h-[85%]
+    py-16
+    text-stone-200 
+    bg-stone-900 
+    bg-hero-chess 
+    bg-center 
+    bg-cover 
+    rounded-3xl 
+    flex 
+    flex-col 
+    gap-2 
+    shadow-md/30;
+}
+
+.home-hero-title {
+  @apply text-4xl 
+    text-center 
+    font-brand 
+    font-thin 
+    tracking-[2px];
+}
+
+.home-hero-ornament {
+  @apply flex items-center gap-4 h-16 my-0 mx-auto;
+}
+
+.home-hero-slogan {
+  @apply text-center text-xl w-[80%] my-0 mx-auto mb-4;
+}
+
+.home-hero-links-wrapper {
+  @apply flex flex-wrap justify-center gap-4 w-full;
+}
+
+.home-hero-link {
+  @apply block 
+    w-40 shrink 
+    bg-stone-200/70 
+    hover:bg-stone-200/90 
+    py-3 
+    rounded-full 
+    text-center 
+    no-underline 
+    text-stone-800 
+    text-xl 
+    lowercase 
+    tracking-[3px]
+    shadow-md/30;
+}
+
+.home-features-section {
+  @apply w-[90%] mt-8 mx-auto max-w-300 pt-8 pb-14 text-stone-600;
+}
+
+.home-features-wrapper {
+  @apply py-5 flex flex-wrap justify-center gap-16;
+}
+
+.home-features-figure {
+  @apply mx-0 my-auto bg-teal-700 rounded-full shadow-md/30 w-42.5 h-42.5;
+}
+
+.home-features-item-title {
+  @apply text-center font-bold text-2xl mt-4 mb-0.5 sm:text-[1.25rem];
+}
+
+.home-message-section {
+  @apply py-14 px-10 bg-teal-800/10 text-stone-600;
+}
+
+.home-message-link {
+  @apply block
+    w-40
+    bg-stone-100 
+    hover:bg-stone-50 
+    py-3 
+    rounded-full 
+    text-center 
+    no-underline 
+    text-stone-800 
+    text-xl 
+    lowercase 
+    tracking-[3px] 
+    mx-auto 
+    my-0
+    shadow-md/30;
+}
+
+.home-games-section {
+  @apply w-[90%] mx-auto max-w-300 py-14 text-stone-600;
+}
+
+.home-games-link {
+  @apply block 
+    w-40 
+    bg-sky-600 
+    hover:bg-sky-500 
+    py-3 
+    rounded-full 
+    text-center 
+    no-underline 
+    text-stone-100 
+    text-xl 
+    lowercase 
+    tracking-[3px] 
+    mx-auto 
+    shadow-md/30;
+}
+
+.home-games-text {
+  @apply text-left text-stone-600 leading-relaxed w-full px-6;
+}

@@ -33,11 +33,9 @@ const HomeFeatures = () => {
   ];
 
   return (
-    <section className='w-[90%] mt-8 mx-auto max-w-300 pt-8 pb-14 text-stone-600 appear__main__element'>
-      <h3 className='text-center text-4xl tracking-[1px] mb-8 text-stone-700'>
-        Boards makes it easy
-      </h3>
-      <div className='py-5 flex flex-wrap justify-center gap-16'>
+    <section className='home-features-section appear__main__element'>
+      <h3 className='home-title'>Boards makes it easy</h3>
+      <div className='home-features-wrapper'>
         {features.map((feature) => (
           <FeatureCard
             key={feature.altText}

@@ -2,29 +2,21 @@ import Link from 'next/link';
 
 const HomeHeroSection = () => {
   return (
-    <section className='w-[90%] mx-auto max-w-300 h-[85%] py-16 text-stone-200 bg-stone-900 bg-hero-chess bg-center bg-cover rounded-3xl flex flex-col gap-2 shadow-xl/30 appear__main__element'>
-      <h1 className='text-4xl text-center font-brand font-thin tracking-[2px]'>
-        BOARDS-NOW
-      </h1>
-      <div className='flex items-center gap-4 h-16 my-0 mx-auto'>
+    <section className='home-hero-section appear__main__element'>
+      <h1 className='home-hero-title '>BOARDS-NOW</h1>
+      <div className='home-hero-ornament'>
         <div className='w-16 h-0.5 bg-stone-200'></div>
         <p className='text-4xl'>♞</p>
         <div className='w-16 h-0.5 bg-stone-200'></div>
       </div>
-      <h2 className='text-center text-xl w-[80%] my-0 mx-auto mb-4'>
+      <h2 className='home-hero-slogan'>
         Classic board games. Anywhere, anytime.
       </h2>
-      <div className='flex flex-wrap justify-center gap-4 w-full'>
-        <Link
-          href='/games'
-          className='block w-40 shrink bg-stone-200/70 hover:bg-stone-200/90 py-3 rounded-full text-center no-underline text-stone-800 text-xl lowercase tracking-[3px]'
-        >
-          Play Now
+      <div className='home-hero-links-wrapper'>
+        <Link href='/games' className='home-hero-link'>
+          Games
         </Link>
-        <Link
-          href='/info/about'
-          className='block w-40 shrink bg-stone-200/70 hover:bg-stone-200/90 py-3 rounded-full text-center no-underline text-stone-800 text-xl lowercase tracking-[3px]'
-        >
+        <Link href='/info/about' className='home-hero-link'>
           About
         </Link>
       </div>
