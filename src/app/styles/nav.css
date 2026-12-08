@@ -46,6 +46,7 @@
   .nav__links {
     transform: unset;
     place-content: center start;
+    @apply transition-all duration-300;
   }
 }
 

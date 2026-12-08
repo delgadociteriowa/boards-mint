@@ -13,7 +13,11 @@ const GameCard = ({
   paragraph,
   gameLink,
 }: GameCardProps) => (
-  <div className={`${background} game-card`}>
+  <div className='game-card'>
+    <div
+      aria-hidden='true'
+      className={`${background} game-card-background`}
+    />
     <h4 className='game-card-title'>{title}</h4>
     <p className='text-stone-200 text-xl'>{paragraph}</p>
     <Link

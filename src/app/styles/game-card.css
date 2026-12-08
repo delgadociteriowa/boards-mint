@@ -3,7 +3,15 @@
 }
 
 .game-card {
-  @apply h-75 p-6 bg-stone-900 rounded-3xl bg-center bg-cover flex flex-col w-62.5 grow shadow-md/30;
+  @apply relative isolate overflow-hidden h-75 p-6 bg-stone-900 rounded-3xl flex flex-col w-62.5 grow shadow-md/30;
+}
+
+.game-card-background {
+  @apply absolute inset-0 -z-10 bg-center bg-cover transition-transform duration-500 ease-out;
+}
+
+.game-card:hover .game-card-background {
+  @apply scale-105;
 }
 
 .game-card-title {
@@ -23,5 +31,9 @@
     text-xl 
     tracking-[3px] 
     mt-auto
-    shadow-md/30;
+    shadow-md/30
+    transition-all
+    duration-300
+    hover:scale-102
+    hover:shadow-lg/30;
 }
