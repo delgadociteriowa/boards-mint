@@ -10,6 +10,8 @@ import {
   X as XIcon,
 } from 'lucide-react';
 
+const goStarPointLines = [4, 10, 16];
+
 interface BoardSquareProps {
   cell: Square;
   squareStyle: string;
@@ -29,6 +31,14 @@ const BoardSquare = ({
   const isTicTacToe = selectedGame === 'tic-tac-toe';
   const isChess = selectedGame === 'chess';
   const isGo = selectedGame === 'go';
+  const [goRow, goColumn] = cell.id
+    .replace('sqr', '')
+    .split('-')
+    .map(Number);
+  const isGoStarPoint =
+    isGo &&
+    goStarPointLines.includes(goRow + 1) &&
+    goStarPointLines.includes(goColumn + 1);
 
   return (
     <div
@@ -37,6 +47,9 @@ const BoardSquare = ({
       style={{ gridArea: cell.id }}
       onClick={() => onClickPiece(cell)}
     >
+      {isGoStarPoint && (
+        <span aria-hidden='true' className='go-star-point' />
+      )}
       {isTicTacToe && cell.pieceType === 'one' && (
         <XIcon aria-label='X' className={pieceStyle} strokeWidth={2.5} />
       )}
