@@ -61,3 +61,46 @@ describe('Checkers king interaction', () => {
     expect(state.gameGrid[2][1].isKing).toBe(false);
   });
 });
+
+describe('Shogi movement and promotion', () => {
+  it('promotes a pawn when the selected square is clicked again', () => {
+    let state = boardReducer(undefined, selectGame('shogi'));
+    state = boardReducer(state, buildSyncGrid());
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+
+    expect(state.gameGrid[6][0].piece).toBe('と');
+    expect(state.gameGrid[6][0].promoted).toBe(true);
+    expect(state.gameGrid[6][0].selected).toBe(false);
+    expect(state.phaseTwo).toBe(false);
+  });
+
+  it('demotes a promoted piece on the next same-square click', () => {
+    let state = boardReducer(undefined, selectGame('shogi'));
+    state = boardReducer(state, buildSyncGrid());
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+
+    expect(state.gameGrid[6][0].piece).toBe('歩');
+    expect(state.gameGrid[6][0].promoted).toBe(false);
+    expect(state.phaseTwo).toBe(false);
+  });
+
+  it('keeps promoted status through moves and captures', () => {
+    let state = boardReducer(undefined, selectGame('shogi'));
+    state = boardReducer(state, buildSyncGrid());
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr6-0'));
+    state = boardReducer(state, movePiece('sqr5-0'));
+    state = boardReducer(state, movePiece('sqr5-0'));
+    state = boardReducer(state, movePiece('sqr2-0'));
+
+    expect(state.gameGrid[2][0].piece).toBe('と');
+    expect(state.gameGrid[2][0].promoted).toBe(true);
+    expect(state.gameGrid[6][0].piece).toBe('');
+    expect(state.gameGrid[5][0].piece).toBe('');
+  });
+});

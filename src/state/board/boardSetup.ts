@@ -17,6 +17,9 @@ const buildGameGrid = (selectedGame: SelectedGame): Grid => {
     case 'checkers':
       return buildCheCkersGrid();
 
+    case 'shogi':
+      return buildShogiGrid();
+
     case 'reversi':
       return buildReversiGrid();
 
@@ -111,6 +114,71 @@ const buildCheCkersGrid = (): Grid => {
           };
         }),
     );
+};
+
+const buildShogiGrid = (): Grid => {
+  const topBackRank: Piece[] = [
+    '香',
+    '桂',
+    '銀',
+    '金',
+    '王',
+    '金',
+    '銀',
+    '桂',
+    '香',
+  ];
+  const bottomBackRank: Piece[] = [
+    '香',
+    '桂',
+    '銀',
+    '金',
+    '玉',
+    '金',
+    '銀',
+    '桂',
+    '香',
+  ];
+
+  return Array.from({ length: 9 }, (_, rowIndex) =>
+    Array.from({ length: 9 }, (_, colIndex) => {
+      let piece: Piece = '';
+      let pieceType: PieceByType['type'] = '';
+
+      if (rowIndex === 0) {
+        piece = topBackRank[colIndex];
+        pieceType = 'two';
+      } else if (rowIndex === 1 && colIndex === 1) {
+        piece = '飛';
+        pieceType = 'two';
+      } else if (rowIndex === 1 && colIndex === 7) {
+        piece = '角';
+        pieceType = 'two';
+      } else if (rowIndex === 2) {
+        piece = '歩';
+        pieceType = 'two';
+      } else if (rowIndex === 6) {
+        piece = '歩';
+        pieceType = 'one';
+      } else if (rowIndex === 7 && colIndex === 1) {
+        piece = '角';
+        pieceType = 'one';
+      } else if (rowIndex === 7 && colIndex === 7) {
+        piece = '飛';
+        pieceType = 'one';
+      } else if (rowIndex === 8) {
+        piece = bottomBackRank[colIndex];
+        pieceType = 'one';
+      }
+
+      return {
+        id: `sqr${rowIndex}-${colIndex}`,
+        piece,
+        pieceType,
+        selected: false,
+      };
+    }),
+  );
 };
 
 const buildReversiGrid = (): Grid => {
@@ -221,6 +289,7 @@ const targetedEmptyGrid = (
           piece: currentPieceSelected.piece,
           pieceType: currentPieceSelected.pieceType,
           isKing: currentPieceSelected.isKing,
+          promoted: currentPieceSelected.promoted,
           selected: false,
         };
       }
@@ -232,6 +301,7 @@ const targetedEmptyGrid = (
           piece: '',
           pieceType: '',
           isKing: false,
+          promoted: false,
           selected: false,
         };
       }
@@ -298,6 +368,7 @@ const targetedPieceGrid = (
           piece: pieceTargeted.piece,
           pieceType: pieceTargeted.pieceType,
           isKing: pieceTargeted.isKing,
+          promoted: pieceTargeted.promoted,
         };
       }
 
@@ -311,6 +382,7 @@ const targetedPieceGrid = (
           piece: pieceTargeted.piece,
           pieceType: pieceTargeted.pieceType,
           isKing: pieceTargeted.isKing,
+          promoted: pieceTargeted.promoted,
         };
       }
 
@@ -321,6 +393,7 @@ const targetedPieceGrid = (
           piece: currentPieceSelected.piece,
           pieceType: currentPieceSelected.pieceType,
           isKing: currentPieceSelected.isKing,
+          promoted: currentPieceSelected.promoted,
         };
       }
 
@@ -331,6 +404,7 @@ const targetedPieceGrid = (
           piece: '',
           pieceType: '',
           isKing: false,
+          promoted: false,
           selected: false,
         };
       }

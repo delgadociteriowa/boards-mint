@@ -37,7 +37,7 @@ const Games = () => {
       background: 'bg-game-shogi',
       title: 'shōgi',
       paragraph: 'Command armies of pieces to capture your opponent ones.',
-      gameLink: 'soon',
+      gameLink: 'shogi',
     },
     {
       background: 'bg-game-backgammon',

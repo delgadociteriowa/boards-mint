@@ -25,7 +25,8 @@ const Board = ({
         ${selectedGame === 'checkers' ? 'board-ui-general checkers-bg-color board-areas' : ''}
         ${selectedGame === 'reversi' ? 'board-ui-general reversi-bg-color board-areas-reversi' : ''}
         ${selectedGame === 'tic-tac-toe' ? 'board-ui-general board-areas-tictactoe' : ''}
-        ${selectedGame === 'go' ? 'board-areas-go' : ''} `}
+        ${selectedGame === 'go' ? 'board-areas-go' : ''}
+        ${selectedGame === 'shogi' ? 'board-areas-shogi' : ''} `}
     >
       {gameGrid.map((row) =>
         row.map((cell) => {

@@ -88,6 +88,12 @@ export const createSquareStyle = (
 
 // crea el estilo de cada pieza del grid
 export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
+  if (game === 'shogi') {
+    return `shogi-piece ${cell.pieceType === 'two' ? 'shogi-piece-rotated' : ''} ${
+      cell.promoted ? 'shogi-piece-promoted' : ''
+    }`;
+  }
+
   if (game === 'chess') {
     return `w-[75%] h-[75%] ${
       cell.pieceType === 'one' ? 'chess-piece-black' : 'chess-piece-white'

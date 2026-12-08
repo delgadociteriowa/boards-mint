@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import {
   BoardStateType,
   Grid,
+  Piece,
   SelectedGame,
   SelectedSquare,
 } from '../../types/board';
@@ -15,6 +16,24 @@ import {
 } from './boardSetup';
 
 import { addBoard, deleteBoard, getBoard, updateBoard } from './boardThunks';
+
+const shogiPromotions: Partial<Record<Piece, Piece>> = {
+  歩: 'と',
+  香: '杏',
+  桂: '圭',
+  銀: '全',
+  角: '馬',
+  飛: '龍',
+};
+
+const shogiDemotions: Partial<Record<Piece, Piece>> = {
+  と: '歩',
+  杏: '香',
+  圭: '桂',
+  全: '銀',
+  馬: '角',
+  龍: '飛',
+};
 
 const initialState: BoardStateType = {
   id: '',
@@ -90,6 +109,26 @@ const boardSlice = createSlice({
       }
 
       if (isSameSqr) {
+        if (state.selectedGame === 'shogi') {
+          const square = state.gameGrid[row][col];
+          if (square.promoted) {
+            const unpromotedPiece = shogiDemotions[square.piece];
+            if (unpromotedPiece) {
+              square.piece = unpromotedPiece;
+              square.promoted = false;
+            }
+          } else {
+            const promotedPiece = shogiPromotions[square.piece];
+            if (promotedPiece) {
+              square.piece = promotedPiece;
+              square.promoted = true;
+            }
+          }
+          state.gameGrid = targetedSelfGrid(currentSqr, state.gameGrid);
+          state.selectedSqr = emptySqr;
+          state.phaseTwo = false;
+          return;
+        }
         if (state.selectedGame === 'checkers') {
           state.gameGrid[row][col].isKing = !state.gameGrid[row][col].isKing;
           state.gameGrid = targetedSelfGrid(currentSqr, state.gameGrid);
@@ -99,6 +138,12 @@ const boardSlice = createSlice({
         }
         state.gameGrid = targetedSelfGrid(currentSqr, state.gameGrid);
       } else if (!hasPiece) {
+        state.gameGrid = targetedEmptyGrid(
+          selectedPiece,
+          currentSqr,
+          state.gameGrid,
+        );
+      } else if (state.selectedGame === 'shogi') {
         state.gameGrid = targetedEmptyGrid(
           selectedPiece,
           currentSqr,

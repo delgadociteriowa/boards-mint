@@ -31,6 +31,7 @@ const BoardSquare = ({
   const isTicTacToe = selectedGame === 'tic-tac-toe';
   const isChess = selectedGame === 'chess';
   const isGo = selectedGame === 'go';
+  const isShogi = selectedGame === 'shogi';
   const [goRow, goColumn] = cell.id
     .replace('sqr', '')
     .split('-')
@@ -43,7 +44,7 @@ const BoardSquare = ({
   return (
     <div
       data-testid={cell.id}
-      className={`square-base ${!isGo && 'square-beautify'} ${squareStyle}`}
+      className={`square-base ${!isGo && !isShogi && 'square-beautify'} ${squareStyle}`}
       style={{ gridArea: cell.id }}
       onClick={() => onClickPiece(cell)}
     >
@@ -78,9 +79,9 @@ const BoardSquare = ({
       {isChess && cell.piece === '♚' && (
         <ChessKing {...chessIconProps} aria-label='King' />
       )}
-      {!isTicTacToe && !isChess && (
+      {!isTicTacToe && !isChess && (!isShogi || cell.piece !== '') && (
         <div className={pieceStyle}>
-          {cell.piece.length === 1 && cell.piece}
+          {isShogi ? cell.piece : cell.piece.length === 1 && cell.piece}
         </div>
       )}
       {selectedGame === 'checkers' && cell.isKing && (

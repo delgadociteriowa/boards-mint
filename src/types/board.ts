@@ -1,6 +1,29 @@
 export type PieceType = 'one' | 'two' | '';
 export type ReversiPieceType = 'one' | 'two';
-export type Piece = '♟' | '♜' | '♞' | '♝' | '♛' | '♚' | 'genericPiece' | '';
+export type Piece =
+  | '♟'
+  | '♜'
+  | '♞'
+  | '♝'
+  | '♛'
+  | '♚'
+  | '香'
+  | '桂'
+  | '銀'
+  | '金'
+  | '王'
+  | '玉'
+  | '飛'
+  | '角'
+  | '歩'
+  | '杏'
+  | '圭'
+  | '全'
+  | '馬'
+  | '龍'
+  | 'と'
+  | 'genericPiece'
+  | '';
 export interface PieceByType {
   piece: Piece;
   type: PieceType;
@@ -12,6 +35,7 @@ export type SelectedGame =
   | 'reversi'
   | 'tic-tac-toe'
   | 'go'
+  | 'shogi'
   | '';
 export type Grid = Square[][];
 export type SelectedSquare = [number, number] | [null, null];
@@ -23,6 +47,7 @@ export interface Square {
   pieceType: PieceType;
   selected: boolean;
   isKing?: boolean;
+  promoted?: boolean;
   flipped?: boolean;
 }
 

@@ -21,7 +21,10 @@ export const useBoard = (selectedGame: SelectedGame) => {
     (state) => state.board,
   );
   const dispatch = useAppDispatch();
-  const isMoveLike = selectedGame === 'chess' || selectedGame === 'checkers';
+  const isMoveLike =
+    selectedGame === 'chess' ||
+    selectedGame === 'checkers' ||
+    selectedGame === 'shogi';
 
   // Si no hay qpid hacer un board normal, cuando si hay lo pide.
   useEffect(() => {
