@@ -220,6 +220,7 @@ const targetedEmptyGrid = (
           ...cell,
           piece: currentPieceSelected.piece,
           pieceType: currentPieceSelected.pieceType,
+          isKing: currentPieceSelected.isKing,
           selected: false,
         };
       }
@@ -230,6 +231,7 @@ const targetedEmptyGrid = (
           ...cell,
           piece: '',
           pieceType: '',
+          isKing: false,
           selected: false,
         };
       }
@@ -295,6 +297,7 @@ const targetedPieceGrid = (
           ...cell,
           piece: pieceTargeted.piece,
           pieceType: pieceTargeted.pieceType,
+          isKing: pieceTargeted.isKing,
         };
       }
 
@@ -307,6 +310,7 @@ const targetedPieceGrid = (
           ...cell,
           piece: pieceTargeted.piece,
           pieceType: pieceTargeted.pieceType,
+          isKing: pieceTargeted.isKing,
         };
       }
 
@@ -316,12 +320,19 @@ const targetedPieceGrid = (
           ...cell,
           piece: currentPieceSelected.piece,
           pieceType: currentPieceSelected.pieceType,
+          isKing: currentPieceSelected.isKing,
         };
       }
 
       // empty origin
       if (rIdx === currentRow && cIdx === currentCol) {
-        return { ...cell, piece: '', pieceType: '', selected: false };
+        return {
+          ...cell,
+          piece: '',
+          pieceType: '',
+          isKing: false,
+          selected: false,
+        };
       }
 
       return cell;

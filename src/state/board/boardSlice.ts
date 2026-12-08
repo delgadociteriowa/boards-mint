@@ -90,6 +90,13 @@ const boardSlice = createSlice({
       }
 
       if (isSameSqr) {
+        if (state.selectedGame === 'checkers') {
+          state.gameGrid[row][col].isKing = !state.gameGrid[row][col].isKing;
+          state.gameGrid = targetedSelfGrid(currentSqr, state.gameGrid);
+          state.selectedSqr = emptySqr;
+          state.phaseTwo = false;
+          return;
+        }
         state.gameGrid = targetedSelfGrid(currentSqr, state.gameGrid);
       } else if (!hasPiece) {
         state.gameGrid = targetedEmptyGrid(

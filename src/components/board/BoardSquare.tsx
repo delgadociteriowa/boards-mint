@@ -70,6 +70,13 @@ const BoardSquare = ({
           {cell.piece.length === 1 && cell.piece}
         </div>
       )}
+      {selectedGame === 'checkers' && cell.isKing && (
+        <ChessKing
+          aria-label='King'
+          className='checkers-crown'
+          strokeWidth={2}
+        />
+      )}
     </div>
   );
 };

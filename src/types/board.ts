@@ -22,6 +22,7 @@ export interface Square {
   piece: Piece;
   pieceType: PieceType;
   selected: boolean;
+  isKing?: boolean;
   flipped?: boolean;
 }
 
