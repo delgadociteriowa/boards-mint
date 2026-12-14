@@ -90,6 +90,36 @@ export const useSocket = () => {
   //   };
   // }, []);
 
+  const initSocket = () => {
+    if (socketRef.current) return socketRef.current;
+
+    const socket = io('https://boards-ws.onrender.com', {
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 5000,
+      reconnectionDelayMax: 30000,
+      randomizationFactor: 0.25,
+      timeout: 30000,
+      upgrade: true,
+      rememberUpgrade: false,
+    });
+
+    socket.io.on('reconnect_attempt', handleReconnectAttempt);
+    socket.io.on('reconnect', () => handleReconnect(socket));
+    socket.io.on('reconnect_error', () => {});
+    socket.io.on('reconnect_failed', () => handleReconnectError(socket));
+
+    socket.on('g-joined-game-room', () => handleGJoinedGameRoom(socket));
+    socket.on('g-sent-user-name', handleGSentUserName);
+    socket.on('g-left-game-room', handleGLeftGameRoom);
+    socket.on('h-deleted-game-room', handleHDeletedGameRoom);
+    socket.on('h-shared-board', handleHSharedBoard);
+    socket.on('p-sent-move', handlePSentMove);
+    socket.on('p-disconnected', handlePDisconnected);
+
+    socketRef.current = socket;
+  };
+
   const handleReconnectAttempt = () => {
     toast.error('Connection lost');
     toast.loading('Reconnecting to server...');
@@ -206,35 +236,7 @@ export const useSocket = () => {
     }
   };
 
-  const initSocket = () => {
-    if (!socketRef.current) {
-      const socket = io('https://boards-ws.onrender.com', {
-        reconnection: true,
-        reconnectionAttempts: Infinity,
-        reconnectionDelay: 5000,
-        reconnectionDelayMax: 30000,
-        randomizationFactor: 0.25,
-        timeout: 30000,
-        upgrade: true,
-        rememberUpgrade: false,
-      });
-
-      socket.io.on('reconnect_attempt', handleReconnectAttempt);
-      socket.io.on('reconnect', () => handleReconnect(socket));
-      socket.io.on('reconnect_error', () => {});
-      socket.io.on('reconnect_failed', () => handleReconnectError(socket));
-      socket.on('g-joined-game-room', () => handleGJoinedGameRoom(socket));
-      socket.on('g-sent-user-name', handleGSentUserName);
-      socket.on('g-left-game-room', handleGLeftGameRoom);
-      socket.on('h-deleted-game-room', handleHDeletedGameRoom);
-      socket.on('h-shared-board', handleHSharedBoard);
-      socket.on('p-sent-move', handlePSentMove);
-      socket.on('p-disconnected', handlePDisconnected);
-
-      socketRef.current = socket;
-    }
-    return socketRef.current;
-  };
+  // --
 
   const hCreatesGameRoom = (setToastState: (value: boolean) => void) => {
     if (!id) {
