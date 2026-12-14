@@ -34,7 +34,6 @@ export const useSocket = () => {
     phaseTwo,
     changeFromSocket,
     socketGuest,
-    socketHost,
   } = useAppSelector((state) => state.board);
   const dispatch = useAppDispatch();
   const router = useRouter();
@@ -69,27 +68,143 @@ export const useSocket = () => {
     }
   }, [roomId, session?.user.username]);
 
-  useEffect(() => {
-    return () => {
-      if (notAllowed.current) {
-        socketRef.current?.disconnect();
-        socketRef.current = null;
-        return;
-      }
+  // useEffect(() => {
+  //   return () => {
+  //     if (notAllowed.current) {
+  //       socketRef.current?.disconnect();
+  //       socketRef.current = null;
+  //       return;
+  //     }
 
-      if (roomId) {
-        socketRef.current?.emit('g-leaves-game-room', roomId, socketGuest);
-        socketRef.current?.disconnect();
-        socketRef.current = null;
-      }
+  //     if (roomId) {
+  //       socketRef.current?.emit('g-leaves-game-room', roomId, socketGuest);
+  //       socketRef.current?.disconnect();
+  //       socketRef.current = null;
+  //     }
 
-      if (gameId) {
-        socketRef.current?.emit('h-deletes-game-room', gameId);
-        socketRef.current?.disconnect();
-        socketRef.current = null;
-      }
-    };
-  }, []);
+  //     if (gameId) {
+  //       socketRef.current?.emit('h-deletes-game-room', gameId);
+  //       socketRef.current?.disconnect();
+  //       socketRef.current = null;
+  //     }
+  //   };
+  // }, []);
+
+  const handleReconnectAttempt = () => {
+    toast.error('Connection lost');
+    toast.loading('Reconnecting to server...');
+  };
+
+  const handleReconnect = (socket: Socket) => {
+    toast.dismiss();
+    toast.success('Reconnected successfully.');
+    if (gameId) {
+      socket.emit('h-creates-game-room', gameId, async (response: any) => {
+        if (response.error) {
+          socket.off('connect');
+          socket.off('connect_error');
+          dispatch(setShareDelay(false));
+
+          return new Error(
+            response.error ||
+              "Error: The room coudn't be created now. Please, try again in a few seconds.",
+          );
+        }
+      });
+    }
+
+    if (roomId) {
+      socket.emit(
+        'g-joins-game-room',
+        roomId,
+        session?.user.username || 'visitor',
+        (response: { success: boolean; message?: string }) => {
+          if (!response.success) {
+            toast.error(response.message);
+            notAllowed.current = true;
+            router.push('/');
+          }
+          dispatch(setSocketActive(true));
+        },
+      );
+    }
+  };
+
+  const handleReconnectError = (socket: Socket) => {
+    toast.dismiss();
+    toast.error('Failed reconnect attempt.');
+
+    socket.disconnect();
+    socket.off('connect');
+    socket.off('connect_error');
+    dispatch(setSocketActive(false));
+
+    if (roomId) {
+      setTimeout(() => {
+        router.push('/');
+      }, 5000);
+    }
+  };
+
+  const handleGJoinedGameRoom = (socket: Socket) => {
+    if (!roomId) toast.success('The guest player has joined the game.');
+    socket.emit('h-shares-board', id, session?.user.username, gameGrid);
+  };
+
+  const handleGSentUserName = (guestName: string) => {
+    dispatch(setSocketGuest(guestName || 'visitor'));
+  };
+
+  const handleGLeftGameRoom = () => {
+    if (!roomId) {
+      toast.warning('The guest player has left the game.');
+      dispatch(setSocketGuest('waiting'));
+    }
+  };
+
+  const handleHDeletedGameRoom = () => {
+    if (!gameId) {
+      toast.warning(
+        `The host has finished the game session. You'll be redirected to the home page.`,
+      );
+      setTimeout(() => {
+        router.push('/');
+      }, 5000);
+    }
+  };
+
+  const handleHSharedBoard = (hostName: string, board: Grid) => {
+    dispatch(setSocketHost(hostName));
+    dispatch(setGameGrid(board));
+    dispatch(setSocketActive(true));
+    toast.success(`Welcome to Boards. You have joined the game room.`);
+  };
+
+  const handlePSentMove = (
+    board: Grid,
+    phase: boolean,
+    selected: SelectedSquare,
+  ) => {
+    dispatch(setChangeFromSocket(true));
+    dispatch(setGameGrid(board));
+    dispatch(setPhaseTwo(phase));
+    dispatch(setSelectedSqr(selected));
+  };
+
+  const handlePDisconnected = () => {
+    if (gameId) {
+      toast.warning(`The guest player has left the game.`);
+      dispatch(setSocketGuest('waiting'));
+    }
+    if (roomId) {
+      toast.warning(
+        `The host is no longer connected to the game. You'll be redirected to the home page.`,
+      );
+      setTimeout(() => {
+        router.push('/');
+      }, 5000);
+    }
+  };
 
   const initSocket = () => {
     if (!socketRef.current) {
@@ -104,149 +219,23 @@ export const useSocket = () => {
         rememberUpgrade: false,
       });
 
-      // Socket Listeners
-
-      // socket.on('connect', () => {
-      //   toast.success('Connected to server.');
-      // });
-
-      // socket.on('disconnect', (reason) => {
-      //   toast.error(`Connection lost: ${reason}`, {
-      //     duration: 5000,
-      //   });
-      // });
-
-      socket.io.on('reconnect_attempt', () => {
-        toast.error('Connection lost');
-        toast.loading('Reconnecting to server...');
-      });
-
-      socket.io.on('reconnect', () => {
-        toast.dismiss();
-        toast.success('Reconnected successfully.');
-        if (gameId) {
-          socket.emit('h-creates-game-room', gameId, async (response: any) => {
-            if (response.error) {
-              socket.off('connect');
-              socket.off('connect_error');
-              dispatch(setShareDelay(false));
-
-              return new Error(
-                response.error ||
-                  "Error: The room coudn't be created now. Please, try again in a few seconds.",
-              );
-            }
-          });
-        }
-
-        if (roomId) {
-          socket.emit(
-            'g-joins-game-room',
-            roomId,
-            session?.user.username || 'visitor',
-            (response: { success: boolean; message?: string }) => {
-              if (!response.success) {
-                toast.error(response.message);
-                notAllowed.current = true;
-                router.push('/');
-              }
-              dispatch(setSocketActive(true));
-            },
-          );
-        }
-      });
-
-      socket.io.on('reconnect_error', () => {
-        toast.dismiss();
-        toast.error('Failed reconnect attempt.');
-
-        socket.disconnect();
-        socket.off('connect');
-        socket.off('connect_error');
-        dispatch(setSocketActive(false));
-
-        if (roomId) {
-          setTimeout(() => {
-            router.push('/');
-          }, 5000);
-        }
-      });
-
-      socket.io.on('reconnect_failed', () => {
-        toast.dismiss();
-        toast.error('Could not reconnect to server.');
-      });
-
-      // Socket events
-      // Only received by host because .to
-      socket.on('g-joined-game-room', (guestName: string) => {
-        if (!roomId) toast.success('The guest player has joined the game.');
-        socket.emit('h-shares-board', id, session?.user.username, gameGrid);
-      });
-
-      socket.on('g-sent-user-name', (guestName: string) => {
-        dispatch(setSocketGuest(guestName || 'visitor'));
-      });
-
-      socket.on('g-left-game-room', () => {
-        if (!roomId) {
-          toast.warning('The guest player has left the game.');
-          dispatch(setSocketGuest('waiting'));
-        }
-      });
-
-      socket.on('h-deleted-game-room', () => {
-        if (!gameId) {
-          toast.warning(
-            `The host has finished the game session. You'll be redirected to the home page.`,
-          );
-          setTimeout(() => {
-            router.push('/');
-          }, 5000);
-        }
-      });
-
-      // Only received by guest because .to
-      socket.on('h-shared-board', (hostName: string, board: Grid) => {
-        dispatch(setSocketHost(hostName));
-        dispatch(setGameGrid(board));
-        dispatch(setSocketActive(true));
-        toast.success(`Welcome to Boards. You have joined the game room.`);
-        // ojo loading
-      });
-
-      // Only received by guest because .to
-      socket.on(
-        'p-sent-move',
-        (board: Grid, phase: boolean, selected: SelectedSquare) => {
-          dispatch(setChangeFromSocket(true));
-          dispatch(setGameGrid(board));
-          dispatch(setPhaseTwo(phase));
-          dispatch(setSelectedSqr(selected));
-        },
-      );
-
-      socket.on('p-disconnected', () => {
-        if (gameId) {
-          toast.warning(`The guest player has left the game.`);
-          dispatch(setSocketGuest('waiting'));
-        }
-        if (roomId) {
-          toast.warning(
-            `The host is no longer connected to the game. You'll be redirected to the home page.`,
-          );
-          setTimeout(() => {
-            router.push('/');
-          }, 5000);
-        }
-      });
+      socket.io.on('reconnect_attempt', handleReconnectAttempt);
+      socket.io.on('reconnect', () => handleReconnect(socket));
+      socket.io.on('reconnect_error', () => {});
+      socket.io.on('reconnect_failed', () => handleReconnectError(socket));
+      socket.on('g-joined-game-room', () => handleGJoinedGameRoom(socket));
+      socket.on('g-sent-user-name', handleGSentUserName);
+      socket.on('g-left-game-room', handleGLeftGameRoom);
+      socket.on('h-deleted-game-room', handleHDeletedGameRoom);
+      socket.on('h-shared-board', handleHSharedBoard);
+      socket.on('p-sent-move', handlePSentMove);
+      socket.on('p-disconnected', handlePDisconnected);
 
       socketRef.current = socket;
     }
     return socketRef.current;
   };
 
-  // used by host
   const hCreatesGameRoom = (setToastState: (value: boolean) => void) => {
     if (!id) {
       toast.warning('Warning', {
@@ -263,7 +252,7 @@ export const useSocket = () => {
         label: 'Continue',
         onClick: async () => {
           toast.dismiss(toastId);
-          setToastState(true); // important
+          setToastState(true);
 
           const promise = createGameRoom(id);
 
@@ -353,7 +342,6 @@ export const useSocket = () => {
         resolve({ clipboardCopied });
       });
 
-      // error
       socket.on('connect_error', (err) => {
         cleanup();
         socket.disconnect();
@@ -372,7 +360,6 @@ export const useSocket = () => {
     });
   };
 
-  // used by host
   const hDeletesGameRoom = (setToastState: (value: boolean) => void) => {
     setToastState(true);
     const toastId = toast('End online room', {
@@ -382,7 +369,7 @@ export const useSocket = () => {
         label: 'Continue',
         onClick: async () => {
           toast.dismiss(toastId);
-          setToastState(true); // important
+          setToastState(true);
 
           dispatch(setShareDelay(true));
           socketRef.current?.emit('h-deletes-game-room', id);
@@ -409,7 +396,6 @@ export const useSocket = () => {
     });
   };
 
-  // used by guest
   const gJoinsGameRoom = (boardIdRoom: string, guestName: string) => {
     initSocket();
     if (socketRef.current === null) return;
@@ -437,7 +423,6 @@ export const useSocket = () => {
     }
   };
 
-  // used by guest
   const gLeavesGameRoom = (setToastState: (value: boolean) => void) => {
     setToastState(true);
     const toastId = toast('Leave online room', {
@@ -447,7 +432,7 @@ export const useSocket = () => {
         label: 'Leave',
         onClick: async () => {
           toast.dismiss(toastId);
-          setToastState(true); // important
+          setToastState(true);
 
           socketRef.current?.emit('g-leaves-game-room', roomId, socketGuest);
           socketRef.current?.disconnect();
@@ -471,7 +456,6 @@ export const useSocket = () => {
     });
   };
 
-  // used by guest
   const gSendsUserName = (boardIdRoom: string, guestName: string) => {
     socketRef.current?.emit('g-sends-user-name', boardIdRoom, guestName);
   };
@@ -484,30 +468,6 @@ export const useSocket = () => {
       phaseTwo,
       JSON.stringify(selectedSqr),
     );
-  };
-
-  // player goes to other page
-  const pLeavesGameRoom = () => {
-    if (gameId) {
-      socketRef.current?.emit('h-deletes-game-room', id);
-      socketRef.current?.disconnect();
-      socketRef.current = null;
-      dispatch(setSocketActive(false));
-    }
-    if (roomId) {
-      socketRef.current?.emit('g-leaves-game-room', roomId, socketGuest);
-    }
-  };
-
-  const connectionError = (errorMessage: string, message: string) => {
-    console.log(errorMessage);
-    alert(message);
-    socketRef.current?.disconnect();
-    socketRef.current = null;
-    dispatch(setSocketActive(false));
-    setTimeout(() => {
-      dispatch(setShareDelay(false));
-    }, 800);
   };
 
   return {
