@@ -42,53 +42,54 @@ export const useSocket = () => {
   const roomId = searchParams.get('room') ?? '';
 
   useEffect(() => {
-    if (!hasJoined.current) {
-      if (roomId) {
-        hasJoined.current = true;
-        dispatch(setSocketGuest(session?.user.username || 'visitor'));
-        gJoinsGameRoom(roomId, session?.user.username || 'visitor');
-      }
-    }
+    if (!roomId || hasJoined.current) return;
+
+    hasJoined.current = true;
+
+    const guestName = session?.user.username || 'visitor';
+
+    dispatch(setSocketGuest(guestName));
+    gJoinsGameRoom(roomId, guestName);
   }, []);
 
   useEffect(() => {
-    const identifier = gameId || roomId;
+    if (!socketActive || changeFromSocket) return;
 
-    if (socketActive && !changeFromSocket) {
-      pSendsMove(identifier);
-    }
+    pSendsMove(gameId || roomId);
   }, [gameGrid]);
 
   useEffect(() => {
-    if (session?.user.username && roomId) {
-      dispatch(setSocketGuest(session?.user.username));
-      gSendsUserName(roomId, session?.user.username);
-    } else if (roomId) {
-      gSendsUserName(roomId, 'visitor');
+    if (!roomId) return;
+
+    const guestName = session?.user.username || 'visitor';
+
+    if (session?.user.username) {
+      dispatch(setSocketGuest(guestName));
     }
+
+    gSendsUserName(roomId, guestName);
   }, [roomId, session?.user.username]);
 
-  // useEffect(() => {
-  //   return () => {
-  //     if (notAllowed.current) {
-  //       socketRef.current?.disconnect();
-  //       socketRef.current = null;
-  //       return;
-  //     }
+  useEffect(() => {
+    return () => {
+      const socket = socketRef.current;
 
-  //     if (roomId) {
-  //       socketRef.current?.emit('g-leaves-game-room', roomId, socketGuest);
-  //       socketRef.current?.disconnect();
-  //       socketRef.current = null;
-  //     }
+      if (!socket) return;
 
-  //     if (gameId) {
-  //       socketRef.current?.emit('h-deletes-game-room', gameId);
-  //       socketRef.current?.disconnect();
-  //       socketRef.current = null;
-  //     }
-  //   };
-  // }, []);
+      if (!notAllowed.current) {
+        if (roomId) {
+          socket.emit('g-leaves-game-room', roomId, socketGuest);
+        }
+
+        if (gameId) {
+          socket.emit('h-deletes-game-room', gameId);
+        }
+      }
+
+      socket.disconnect();
+      socketRef.current = null;
+    };
+  }, []);
 
   const initSocket = () => {
     if (socketRef.current) return socketRef.current;
