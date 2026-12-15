@@ -1,6 +1,6 @@
-import { Document, Model, Schema, model, models } from 'mongoose';
+import { Schema, model, models } from 'mongoose';
 
-export interface IUser extends Document {
+export interface IUser {
   email: string;
   username: string;
   firstname: string;
@@ -18,7 +18,7 @@ const UserSchema = new Schema<IUser>(
     email: {
       type: String,
       required: [true, 'An email is required'],
-      unique: [true, 'Email is not unique.'],
+      unique: [true, 'An account with this email has already been registered.'],
       trim: true,
       lowercase: true,
       maxlength: 50,
@@ -26,14 +26,18 @@ const UserSchema = new Schema<IUser>(
     },
     username: {
       type: String,
-      required: [true, 'An username is required'],
-      unique: [true, 'Username is not unique'],
+      required: [true, 'An user-name is required.'],
+      unique: [
+        true,
+        'An account with this user-name has already been registered.',
+      ],
       trim: true,
+      lowercase: true,
       minLength: 3,
       maxlength: 20,
       match: [
         /^[a-zA-Z0-9_-]+$/,
-        'Username can only contain letters, numbers, underscores and hyphens',
+        'Your user-name can only contain letters, numbers, underscores and hyphens',
       ],
     },
     firstname: {
@@ -53,7 +57,7 @@ const UserSchema = new Schema<IUser>(
       trim: true,
       maxlength: 20,
       match: [
-        /^[\p{L}' -]+$/u,
+        /^[\p{L}' -]*$/u,
         'The second name can only contain letters, spaces, apostrophes and hyphens',
       ],
     },
@@ -80,9 +84,6 @@ const UserSchema = new Schema<IUser>(
   },
 );
 
-// select false password: avoid selecting password auto when selecting user
-// emailV and verifications for verification process.
-
-const User: Model<IUser> = models.User || model('User', UserSchema);
+const User = models.User || model<IUser>('User', UserSchema);
 
 export default User;

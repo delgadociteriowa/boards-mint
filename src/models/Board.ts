@@ -1,8 +1,8 @@
-import { Schema, model, models, Document, Model } from 'mongoose';
-import { SelectedGame, Grid, ReversiPieceType } from '@/types/board';
+import { Grid, ReversiPieceType, SelectedGame } from '@/types/board';
+import { model, models, Schema, Types } from 'mongoose';
 
-export interface IBoard extends Document {
-  owner: string;
+export interface IBoard {
+  owner: Types.ObjectId;
   selectedGame: SelectedGame;
   gameGrid: Grid;
   reversiNextPiece: ReversiPieceType;
@@ -11,12 +11,14 @@ export interface IBoard extends Document {
 const BoardSchema = new Schema<IBoard>(
   {
     owner: {
-      type: String,
+      type: Schema.Types.ObjectId,
+      ref: 'User',
       required: true,
     },
     selectedGame: {
       type: String,
       required: true,
+      enum: ['chess', 'checkers', 'reversi', 'tic-tac-toe', 'go', 'shogi'],
     },
     gameGrid: {
       type: [[Schema.Types.Mixed]],
@@ -30,10 +32,9 @@ const BoardSchema = new Schema<IBoard>(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
-const Board: Model<IBoard> =
-  models.Board || model<IBoard>('Board', BoardSchema);
+const Board = models.Board || model<IBoard>('Board', BoardSchema);
 
 export default Board;
