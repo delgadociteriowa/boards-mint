@@ -16,7 +16,7 @@ const Verify = async ({ searchParams }: Props) => {
 
   // there is no token. basic div must be changed to redirection no-token page
   if (!token) {
-    redirect('/verify-notoken');
+    redirect('/email/notoken');
   }
 
   await connectDB();
@@ -28,7 +28,7 @@ const Verify = async ({ searchParams }: Props) => {
 
   // The token is invalid or expired. basic div must be changed to redirection to invalid-token page. also click to regenerate token.
   if (!user) {
-    redirect('/verify-expired');
+    redirect('/email/expired');
   }
 
   // the account gets verified, the verification token gets empty and the expiration too
@@ -40,7 +40,7 @@ const Verify = async ({ searchParams }: Props) => {
   await user.save();
 
   // everything ok. basic redirection must be changed to verified page with go to login button
-  redirect('/verified-email');
+  redirect('/email/verified');
 };
 
 export default Verify;

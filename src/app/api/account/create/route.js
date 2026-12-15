@@ -70,7 +70,7 @@ export async function POST(req) {
       html: `
         <h2>Welcome</h2>
         <p>Please click the following link to verify your account:</p>
-        <a href="${process.env.NEXT_PUBLIC_APP_URL}/verify-email?token=${verificationToken}">
+        <a href="${process.env.NEXT_PUBLIC_APP_URL}/email/verify?token=${verificationToken}">
           Verify email account
         </a>
       `,
