@@ -20,8 +20,8 @@ const SignUpField = ({
   noNumber = false,
 }: AccountEditableFieldProps) => {
   return (
-    <div className='flex flex-col gap-2'>
-      <label className='text-stone-600 tracking-[1px] text-sm'>{label}</label>
+    <div className='signup-field-wrapper'>
+      <label>{label}</label>
       <input
         type={type}
         required={required}
@@ -33,7 +33,6 @@ const SignUpField = ({
             noNumber ? e.target.value.replace(/[0-9]/g, '') : e.target.value,
           );
         }}
-        className='border border-stone-300 rounded-xl py-4 px-4 text-stone-700 focus:outline-none focus:ring-2 focus:ring-sky-500'
       />
     </div>
   );

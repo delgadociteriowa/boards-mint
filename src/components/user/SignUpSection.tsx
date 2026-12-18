@@ -37,6 +37,8 @@ const SignUpSection = () => {
             type='email'
             required={true}
             value={email}
+            minLength={12}
+            maxLength={254}
             onChange={setEmail}
           />
           <Line />
@@ -44,7 +46,8 @@ const SignUpSection = () => {
             label='username*'
             type='text'
             required={true}
-            maxLength={10}
+            minLength={3}
+            maxLength={20}
             value={username}
             onChange={setUsername}
           />
@@ -53,6 +56,7 @@ const SignUpSection = () => {
             label='first name*'
             type='text'
             required={true}
+            minLength={2}
             maxLength={20}
             value={firstName}
             onChange={setFirstName}
@@ -62,6 +66,7 @@ const SignUpSection = () => {
           <SignUpField
             label='last name'
             type='text'
+            minLength={2}
             maxLength={20}
             value={lastName}
             onChange={setLastName}
@@ -71,7 +76,8 @@ const SignUpSection = () => {
           <SignUpFieldPass
             label='password*'
             required={true}
-            maxLength={50}
+            minLength={12}
+            maxLength={128}
             value={password}
             onChange={setPassword}
           />
@@ -79,7 +85,8 @@ const SignUpSection = () => {
           <SignUpFieldPass
             label='confirm password*'
             required={true}
-            maxLength={50}
+            minLength={12}
+            maxLength={128}
             value={repeatPassword}
             onChange={setRepeatPassword}
           />
