@@ -15,7 +15,7 @@
 }
 
 .signup-section .button-submit {
-  @apply w-[80%] md:w-[40%] mt-4 py-3 mx-auto text-center text-xl tracking-[2px] text-stone-100 rounded-full shadow-md;
+  @apply w-[80%] md:w-[40%] mt-4 py-3 mx-auto text-center text-xl tracking-[2px] text-stone-100 rounded-full shadow-md transition-all;
 }
 
 .signup-section .button-allowed {
