@@ -1,0 +1,26 @@
+.signup-title-wrapper {
+  @apply w-[90%] mx-auto max-w-300 pt-14 pb-8 text-stone-600;
+}
+
+.signup-section {
+  @apply w-[90%] mx-auto max-w-300 pt-1 pb-20 text-stone-700;
+}
+
+.signup-section form {
+  @apply max-w-150 flex flex-col gap-6 mx-auto;
+}
+
+.signup-section form p {
+  @apply text-stone-600 tracking-[1px];
+}
+
+.signup-section .button-submit {
+  @apply w-[80%] md:w-[40%] mt-4 py-3 mx-auto text-center text-xl tracking-[2px] text-stone-100 rounded-full shadow-md;
+}
+
+.signup-section .button-allowed {
+  @apply bg-gray-500 cursor-not-allowed;
+}
+.signup-section .button-allowed {
+  @apply bg-sky-600 hover:bg-sky-500 cursor-pointer;
+}

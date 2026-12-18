@@ -2,6 +2,7 @@
 @import './styles/theme.css';
 @import './styles/home.css';
 @import './styles/login.css';
+@import './styles/signup.css';
 @import './styles/game-card.css';
 @import './styles/nav.css';
 @import './styles/board.css';

@@ -4,6 +4,7 @@ import { useLogin } from '@/app/hooks/useLogin';
 import GoogleLogo from '@/assets/b-google.png';
 import { Eye, EyeOff } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useState } from 'react';
 import SectionTitle from '../visuals/SectionTitle';
 import Spinner from '../visuals/Spinner';
@@ -69,7 +70,7 @@ const LoginForm = () => {
           </button>
 
           <div className='login-message'>
-            {/* <span className='block'>
+            <span className='block'>
               Sign up{' '}
               <Link
                 href='/user/signup'
@@ -79,7 +80,7 @@ const LoginForm = () => {
               </Link>{' '}
               if you don't have an account yet.
             </span>
-            <span className='block'>or sign in / sign up with:</span> */}
+            <span className='block'>or sign in / sign up with:</span>
           </div>
 
           <button

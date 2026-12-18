@@ -26,17 +26,12 @@ const SignUpSection = () => {
 
   return (
     <>
-      <section className='w-[90%] mx-auto max-w-300 pt-14 pb-8 text-stone-600'>
+      <section className='signup-title-wrapper'>
         <SectionTitle title='sign up' />
       </section>
-      <section className='w-[90%] mx-auto max-w-300 pt-1 pb-20 text-stone-700'>
-        <form
-          className='max-w-150 flex flex-col gap-6 mx-auto'
-          onSubmit={(e) => handleSubmit(e)}
-        >
-          <p className='text-stone-600 tracking-[1px]'>
-            Fields with a * are required
-          </p>
+      <section className='signup-section'>
+        <form onSubmit={(e) => handleSubmit(e)}>
+          <p>Fields with a * are required</p>
           <SignUpField
             label='email*'
             type='email'
@@ -91,12 +86,8 @@ const SignUpSection = () => {
           <button
             type='submit'
             disabled={loading}
-            className={`w-[80%] md:w-[40%] mt-4 py-3 mx-auto text-center text-xl tracking-[2px] text-stone-100 rounded-full shadow-md
-              ${
-                loading
-                  ? 'bg-gray-600 cursor-not-allowed'
-                  : 'bg-sky-600 hover:bg-sky-500 cursor-pointer'
-              }
+            className={`button-submit
+              ${loading ? 'button-not-allowed' : 'button-allowed'}
             `}
           >
             sign up
