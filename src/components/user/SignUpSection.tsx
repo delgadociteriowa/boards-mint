@@ -1,6 +1,7 @@
 'use client';
 
 import { useSignUp } from '@/app/hooks/useSignUp';
+import { Toaster } from 'sonner';
 import Line from '../visuals/Line';
 import SectionTitle from '../visuals/SectionTitle';
 import SignUpField from './SignUpField';
@@ -101,6 +102,7 @@ const SignUpSection = () => {
           </button>
         </form>
       </section>
+      <Toaster position='top-center' richColors />
     </>
   );
 };
