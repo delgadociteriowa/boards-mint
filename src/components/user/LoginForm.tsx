@@ -23,14 +23,12 @@ const LoginForm = () => {
   } = useLogin();
 
   return (
-    <form onSubmit={handleLogin} className='flex flex-col gap-6 flex-1'>
-      <div className='flex flex-col gap-2 md:hidden'>
+    <form onSubmit={handleLogin} className='login-form'>
+      <div className='login-title-wrap'>
         <SectionTitle title='login' />
       </div>
-      <div className='flex flex-col gap-2'>
-        <label className='text-stone-600 tracking-[1px] text-sm'>
-          username / email
-        </label>
+      <div className='login-field-wrap'>
+        <label>username / email</label>
         <input
           type='text'
           required
@@ -38,13 +36,10 @@ const LoginForm = () => {
           value={identifier}
           disabled={loading}
           onChange={(e) => dispatch(setIdentifier(e.target.value))}
-          className='border border-stone-300 rounded-xl py-4 px-4 text-stone-700 focus:outline-none focus:ring-2 focus:ring-sky-500'
         />
       </div>
-      <div className='flex flex-col gap-2'>
-        <label className='text-stone-600 tracking-[1px] text-sm'>
-          password
-        </label>
+      <div className='login-field-wrap'>
+        <label>password</label>
         <div className='relative'>
           <input
             type={showPassword ? 'text' : 'password'}
@@ -53,13 +48,9 @@ const LoginForm = () => {
             value={password}
             disabled={loading}
             onChange={(e) => dispatch(setPassword(e.target.value))}
-            className='w-full border border-stone-300 rounded-xl py-4 px-4 pr-12 text-stone-700 focus:outline-none focus:ring-2 focus:ring-sky-500'
+            className='w-full pr-12'
           />
-          <button
-            type='button'
-            onClick={() => setShowPassword(!showPassword)}
-            className='absolute right-4 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-700 cursor-pointer'
-          >
+          <button type='button' onClick={() => setShowPassword(!showPassword)}>
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
         </div>
@@ -73,15 +64,11 @@ const LoginForm = () => {
       </p>
       {!loading ? (
         <>
-          <button
-            type='submit'
-            disabled={loading}
-            className='w-[80%] md:w-[40%] py-3 rounded-full text-center text-stone-100 text-xl tracking-[2px] shadow-md mx-auto bg-sky-600 hover:bg-sky-500 cursor-pointer'
-          >
+          <button type='submit' disabled={loading} className='login-submit'>
             sign in
           </button>
 
-          <div className='text-stone-600 tracking-[1px] text-center text-sm'>
+          <div className='login-message'>
             {/* <span className='block'>
               Sign up{' '}
               <Link
@@ -99,7 +86,7 @@ const LoginForm = () => {
             type='button'
             onClick={() => signIn('google', { callbackUrl: '/user/account' })}
             disabled={loading}
-            className='w-[80%] md:w-[40%] py-3 rounded-full flex items-center justify-center gap-3 text-center text-stone-600 text-xl tracking-[2px] shadow-md mx-auto bg-neutral-100 hover:bg-neutral-50 cursor-pointer border-stone-300 border'
+            className='login-google'
           >
             {loading ? (
               'loading...'

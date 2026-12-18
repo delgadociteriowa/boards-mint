@@ -33,7 +33,5 @@
     mt-auto
     shadow-md/30
     transition-all
-    duration-300
-    hover:scale-102
-    hover:shadow-lg/30;
+    duration-300;
 }

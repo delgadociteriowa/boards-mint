@@ -55,9 +55,7 @@
     tracking-[3px]
     shadow-md/30
     transition-all
-    duration-300
-    hover:scale-102
-    hover:shadow-lg/30;
+    duration-300;
 }
 
 .home-features-section {
@@ -97,9 +95,7 @@
     my-0
     shadow-md/30
     transition-all
-    duration-300
-    hover:scale-102
-    hover:shadow-lg/30;
+    duration-300;
 }
 
 .home-games-section {
@@ -122,9 +118,7 @@
     mx-auto 
     shadow-md/30
     transition-all
-    duration-300
-    hover:scale-102
-    hover:shadow-lg/30;
+    duration-300;
 }
 
 .home-games-text {

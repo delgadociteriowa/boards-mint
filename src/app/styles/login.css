@@ -1,0 +1,53 @@
+.login-section {
+  @apply text-stone-700 mt-8 md:mt-34 mb-20 md:mb-40;
+}
+
+.login-flex {
+  @apply flex flex-col md:flex-row gap-12 md:w-[60%] w-[90%] mx-auto;
+}
+
+.login-text {
+  @apply flex-1 text-stone-200 p-8 rounded-3xl bg-teal-700 hidden md:block h-137.5;
+}
+
+.login-text h2 {
+  @apply text-4xl font-brand font-thin tracking-[2px];
+}
+
+.login-text p {
+  @apply text-lg leading-relaxed ml-4 text-stone-100/80;
+}
+
+.login-text-line {
+  @apply w-full h-px mt-2 mb-6 bg-stone-300;
+}
+
+/* --- */
+
+.login-form {
+  @apply flex flex-col gap-6 flex-1;
+}
+.login-title-wrap {
+  @apply flex flex-col gap-2 md:hidden;
+}
+.login-field-wrap {
+  @apply flex flex-col gap-2;
+}
+.login-field-wrap label {
+  @apply text-stone-600 tracking-[1px] text-sm;
+}
+.login-field-wrap input {
+  @apply border border-stone-300 rounded-xl py-4 px-4 text-stone-700 focus:outline-none focus:ring-2 focus:ring-sky-500;
+}
+.login-field-wrap button {
+  @apply absolute right-4 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-700 cursor-pointer;
+}
+.login-submit {
+  @apply w-[80%] md:w-[40%] py-3 rounded-full text-center text-stone-100 text-xl tracking-[2px] shadow-md mx-auto bg-sky-600 hover:bg-sky-500 cursor-pointer transition-all;
+}
+.login-message {
+  @apply text-stone-600 tracking-[1px] text-center text-sm;
+}
+.login-google {
+  @apply w-[80%] md:w-[40%] py-3 rounded-full flex items-center justify-center gap-3 text-center text-stone-600 text-xl tracking-[2px] shadow-md mx-auto bg-neutral-100 hover:bg-neutral-50 cursor-pointer border-stone-300 border transition-all;
+}
