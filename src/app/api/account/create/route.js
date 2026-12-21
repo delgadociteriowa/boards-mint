@@ -24,24 +24,192 @@ export async function POST(req) {
 
     const { email, username, firstname, lastname, password } = await req.json();
 
-    const passwordRegex =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,50}$/;
+    const trimmedEmail = email.trim();
+    const trimmedUsername = username.trim();
+    const trimmedFirstname = firstName.trim();
+    const trimmedLastname = lastName.trim();
+    const trimmedPassword = password.trim();
 
-    if (!email || !username || !firstname || !password) {
+    // basic mail
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // letters, numbers, -, _
+    const usernameRegex = /^[a-zA-Z0-9_-]+$/;
+    // letters, ', space, -
+    const namesRegex = /^[\p{L}' -]+$/u;
+    // 1 min, 1 mayus, 1 number, 1 special char
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).+$/;
+
+    // email validations
+
+    if (!email || trimmedEmail.length === 0) {
       return Response.json(
         {
-          message:
-            "There are required fields that hasn't been found in the request.",
+          message: 'Please enter an email address',
         },
         { status: 400 },
       );
     }
 
-    if (!passwordRegex.test(password)) {
+    if (trimmedEmail.length < 8) {
+      return Response.json(
+        {
+          message: 'Please enter a valid email address.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedEmail.length > 254) {
+      return Response.json(
+        {
+          message: 'Your email cannot exceed 254 characters.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!emailRegex.test(email)) {
+      return Response.json(
+        {
+          message: 'Please enter a valid email address.',
+        },
+        { status: 400 },
+      );
+    }
+
+    // username validations
+
+    if (!username || trimmedUsername.length === 0) {
+      return Response.json(
+        {
+          message: 'Please enter a username.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedUsername.length < 3) {
+      return Response.json(
+        {
+          message: 'Your username must be at least 3 characters long.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedUsername.length > 20) {
+      return Response.json(
+        {
+          message: 'Your username cannot exceed 20 characters.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!usernameRegex.test(trimmedUsername)) {
       return Response.json(
         {
           message:
-            'Password must contain uppercase, lowercase, number and special character',
+            'Your username can only contain letters, numbers, underscores, and hyphens.',
+        },
+        { status: 400 },
+      );
+    }
+
+    // Firstname validations
+
+    if (!firstName || trimmedFirstname.length === 0) {
+      return Response.json(
+        {
+          message: 'Please enter your first name.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedFirstname.length < 2) {
+      return Response.json(
+        {
+          message: 'Your first name must be at least 2 characters long.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedFirstname.length > 20) {
+      return Response.json(
+        {
+          message: 'Your first name cannot exceed 20 characters.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!namesRegex.test(trimmedFirstname)) {
+      return Response.json(
+        {
+          message:
+            'Your first name can only contain letters, numbers, underscores, and hyphens.',
+        },
+        { status: 400 },
+      );
+    }
+
+    // Lastname validations
+
+    if (trimmedLastname.length > 20) {
+      return Response.json(
+        {
+          message: 'Your last name cannot exceed 20 characters.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!namesRegex.test(trimmedLastname)) {
+      return Response.json(
+        {
+          message:
+            'Your last name can only contain letters, numbers, underscores and hyphens.',
+        },
+        { status: 400 },
+      );
+    }
+
+    // Password validations
+
+    if (!password || trimmedPassword.length === 0) {
+      return Response.json(
+        {
+          message: 'Please enter a password.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedPassword.length < 12) {
+      return Response.json(
+        {
+          message: 'Your password must be at least 12 characters long.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (trimmedPassword.length > 128) {
+      return Response.json(
+        {
+          message: 'Your password cannot exceed 128 characters.',
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!passwordRegex.test(trimmedPassword)) {
+      return Response.json(
+        {
+          message:
+            'Your password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.',
         },
         { status: 400 },
       );

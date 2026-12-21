@@ -41,19 +41,11 @@ export const useSignUp = () => {
     // letters, ', space, -
     const namesRegex = /^[\p{L}' -]+$/u;
     // min=8 max=50, 1 min, 1 mayus, 1 number, 1 special char
-    const passwordRegex =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,50}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).+$/;
 
     // email validations
 
-    if (!emailRegex.test(trimmedEmail)) {
-      toast.warning('Warning', {
-        description: 'Please enter a valid email address.',
-      });
-      return;
-    }
-
-    if (trimmedEmail.length === 0) {
+    if (!email || trimmedEmail.length === 0) {
       toast.warning('Warning', {
         description: 'Please enter an email address.',
       });
@@ -74,17 +66,16 @@ export const useSignUp = () => {
       return;
     }
 
-    // username validations
-
-    if (!usernameRegex.test(trimmedUsername)) {
+    if (!emailRegex.test(trimmedEmail)) {
       toast.warning('Warning', {
-        description:
-          'Your username can only contain letters, numbers, underscores, and hyphens.',
+        description: 'Please enter a valid email address.',
       });
       return;
     }
 
-    if (trimmedUsername.length === 0) {
+    // username validations
+
+    if (!username || trimmedUsername.length === 0) {
       toast.warning('Warning', {
         description: 'Please enter a username.',
       });
@@ -105,17 +96,17 @@ export const useSignUp = () => {
       return;
     }
 
-    // Firstname validations
-
-    if (!namesRegex.test(trimmedFirstname)) {
+    if (!usernameRegex.test(trimmedUsername)) {
       toast.warning('Warning', {
         description:
-          'Your first name can only contain letters, numbers, underscores, and hyphens.',
+          'Your username can only contain letters, numbers, underscores, and hyphens.',
       });
       return;
     }
 
-    if (trimmedFirstname.length === 0) {
+    // Firstname validations
+
+    if (!firstName || trimmedFirstname.length === 0) {
       toast.warning('Warning', {
         description: 'Please enter your first name.',
       });
@@ -136,7 +127,22 @@ export const useSignUp = () => {
       return;
     }
 
+    if (!namesRegex.test(trimmedFirstname)) {
+      toast.warning('Warning', {
+        description:
+          'Your first name can only contain letters, numbers, underscores, and hyphens.',
+      });
+      return;
+    }
+
     // Laststname validations
+
+    if (trimmedLastname.length > 20) {
+      toast.warning('Warning', {
+        description: 'Your last name cannot exceed 20 characters.',
+      });
+      return;
+    }
 
     if (!namesRegex.test(trimmedLastname)) {
       toast.warning('Warning', {
@@ -146,24 +152,9 @@ export const useSignUp = () => {
       return;
     }
 
-    if (trimmedLastname.length > 20) {
-      toast.warning('Warning', {
-        description: 'Your last name cannot exceed 20 characters.',
-      });
-      return;
-    }
-
     // Password validations
 
-    if (!passwordRegex.test(trimmedPassword)) {
-      toast.warning('Warning', {
-        description:
-          'Your password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.',
-      });
-      return;
-    }
-
-    if (trimmedPassword.length === 0) {
+    if (!password || trimmedPassword.length === 0) {
       toast.warning('Warning', {
         description: 'Please enter a password.',
       });
@@ -180,6 +171,14 @@ export const useSignUp = () => {
     if (trimmedPassword.length > 128) {
       toast.warning('Warning', {
         description: 'Your password cannot exceed 128 characters.',
+      });
+      return;
+    }
+
+    if (!passwordRegex.test(trimmedPassword)) {
+      toast.warning('Warning', {
+        description:
+          'Your password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.',
       });
       return;
     }
