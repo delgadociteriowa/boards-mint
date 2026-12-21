@@ -41,6 +41,17 @@ export async function POST(req) {
 
     // email validations
 
+    const existingEmail = await User.findOne({
+      email: trimmedEmail.toLowerCase(),
+    });
+
+    if (existingEmail) {
+      return Response.json(
+        { message: 'This email address is already registered.' },
+        { status: 409 },
+      );
+    }
+
     if (!email || trimmedEmail.length === 0) {
       return Response.json(
         {
@@ -78,6 +89,17 @@ export async function POST(req) {
     }
 
     // username validations
+
+    const existingUsername = await User.findOne({
+      username: trimmedEmail.toLowerCase(),
+    });
+
+    if (existingUsername) {
+      return Response.json(
+        { message: 'This username is already registered.' },
+        { status: 409 },
+      );
+    }
 
     if (!username || trimmedUsername.length === 0) {
       return Response.json(
