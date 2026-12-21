@@ -38,7 +38,7 @@ const SignUpSection = () => {
             type='email'
             required={true}
             value={email}
-            minLength={12}
+            minLength={8}
             maxLength={254}
             onChange={setEmail}
           />
@@ -67,7 +67,6 @@ const SignUpSection = () => {
           <SignUpField
             label='last name'
             type='text'
-            minLength={2}
             maxLength={20}
             value={lastName}
             onChange={setLastName}

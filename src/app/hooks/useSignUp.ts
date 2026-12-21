@@ -44,12 +44,37 @@ export const useSignUp = () => {
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,50}$/;
 
+    // email validations
+
     if (!emailRegex.test(trimmedEmail)) {
       toast.warning('Warning', {
         description: 'Please enter a valid email address.',
       });
       return;
     }
+
+    if (trimmedEmail.length === 0) {
+      toast.warning('Warning', {
+        description: 'Please enter an email address.',
+      });
+      return;
+    }
+
+    if (trimmedEmail.length < 8) {
+      toast.warning('Warning', {
+        description: 'Please enter a valid email address.',
+      });
+      return;
+    }
+
+    if (trimmedEmail.length > 254) {
+      toast.warning('Warning', {
+        description: 'Your email cannot exceed 254 characters.',
+      });
+      return;
+    }
+
+    // username validations
 
     if (!usernameRegex.test(trimmedUsername)) {
       toast.warning('Warning', {
@@ -59,6 +84,29 @@ export const useSignUp = () => {
       return;
     }
 
+    if (trimmedUsername.length === 0) {
+      toast.warning('Warning', {
+        description: 'Please enter a username.',
+      });
+      return;
+    }
+
+    if (trimmedUsername.length < 3) {
+      toast.warning('Warning', {
+        description: 'Your username must be at least 3 characters long.',
+      });
+      return;
+    }
+
+    if (trimmedUsername.length > 20) {
+      toast.warning('Warning', {
+        description: 'Your username cannot exceed 20 characters.',
+      });
+      return;
+    }
+
+    // Firstname validations
+
     if (!namesRegex.test(trimmedFirstname)) {
       toast.warning('Warning', {
         description:
@@ -66,6 +114,29 @@ export const useSignUp = () => {
       });
       return;
     }
+
+    if (trimmedFirstname.length === 0) {
+      toast.warning('Warning', {
+        description: 'Please enter your first name.',
+      });
+      return;
+    }
+
+    if (trimmedFirstname.length < 2) {
+      toast.warning('Warning', {
+        description: 'Your first name must be at least 2 characters long.',
+      });
+      return;
+    }
+
+    if (trimmedFirstname.length > 20) {
+      toast.warning('Warning', {
+        description: 'Your first name cannot exceed 20 characters.',
+      });
+      return;
+    }
+
+    // Laststname validations
 
     if (!namesRegex.test(trimmedLastname)) {
       toast.warning('Warning', {
@@ -75,6 +146,15 @@ export const useSignUp = () => {
       return;
     }
 
+    if (trimmedLastname.length > 20) {
+      toast.warning('Warning', {
+        description: 'Your last name cannot exceed 20 characters.',
+      });
+      return;
+    }
+
+    // Password validations
+
     if (!passwordRegex.test(trimmedPassword)) {
       toast.warning('Warning', {
         description:
@@ -82,6 +162,29 @@ export const useSignUp = () => {
       });
       return;
     }
+
+    if (trimmedPassword.length === 0) {
+      toast.warning('Warning', {
+        description: 'Please enter a password.',
+      });
+      return;
+    }
+
+    if (trimmedPassword.length < 12) {
+      toast.warning('Warning', {
+        description: 'Your password must be at least 12 characters long.',
+      });
+      return;
+    }
+
+    if (trimmedPassword.length > 128) {
+      toast.warning('Warning', {
+        description: 'Your password cannot exceed 128 characters.',
+      });
+      return;
+    }
+
+    // Repeat Password validation
 
     if (trimmedPassword !== repeatPassword) {
       toast.warning('Warning', {
