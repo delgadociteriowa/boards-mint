@@ -276,13 +276,21 @@ export async function POST(req) {
     await resend.emails.send({
       from: 'Boards <noreply@mail.boards-now.com>',
       to: email,
-      subject: 'Verify your account',
+      subject: 'BOARDS-NOW: Verify your account',
       html: `
-        <h2>Welcome</h2>
-        <p>Please click the following link to verify your account:</p>
+        <h2>Welcome to Boards-now!</h2>
+        <p>Thank you for creating an account. To get started, please verify your email address by clicking the link below:</p>
         <a href="${process.env.NEXT_PUBLIC_APP_URL}/email/verify?token=${verificationToken}">
-          Verify email account
+          Verify your email address
         </a>
+        <p>Once your email is verified, you'll be able to enjoy all the features available to registered members, including:</p>
+        <ul>
+          <li>Saving your games to continue later.</li>
+          <li>Creating online rooms to play with friends.</li>
+          <li>Accessing new and amazing features as they become available.</li>
+        </ul>
+        <p>If you didn't create this account, you can safely ignore this email.</p>
+        <p>Best regards,<br>The Boards Team</p>
       `,
     });
 
