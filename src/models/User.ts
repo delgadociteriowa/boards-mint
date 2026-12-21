@@ -54,7 +54,7 @@ const UserSchema = new Schema<IUser>(
     },
     lastName: {
       type: String,
-      required: [true, 'Please enter your last name.'],
+      required: false,
       maxlength: [20, 'Your last name cannot exceed 20 characters.'],
       validate: {
         validator: (value: string) =>

@@ -305,7 +305,10 @@ export async function POST(req) {
     }
 
     return Response.json(
-      { message: 'Error creating user', error: error.message },
+      {
+        message: `Error ${error.status}: ${error.message}`,
+        error: error.message,
+      },
       { status: 500 },
     );
   }

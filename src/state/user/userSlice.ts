@@ -1,4 +1,6 @@
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { signIn, signOut } from 'next-auth/react';
+import { toast } from 'sonner';
 import {
   LoginState,
   SignUpState,
@@ -7,8 +9,6 @@ import {
   UpdateUserPassword,
   UserStateType,
 } from '../../types/user';
-
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export const signUp = createAsyncThunk<
   void,
@@ -205,7 +205,9 @@ const userSlice = createSlice({
       .addCase(signUp.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload ?? 'Unknown error';
-        alert(`${state.error}`);
+        toast.warning('Warning', {
+          description: `${state.error}`,
+        });
       })
       // update user
       .addCase(updateUser.pending, (state) => {
