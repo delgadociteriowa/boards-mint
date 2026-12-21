@@ -3,8 +3,8 @@ import { Schema, model, models } from 'mongoose';
 export interface IUser {
   email: string;
   username: string;
-  firstname: string;
-  lastname: string;
+  firstName: string;
+  lastName: string;
   password: string;
   emailVerified: boolean;
   verificationToken: string | null;
@@ -41,7 +41,7 @@ const UserSchema = new Schema<IUser>(
       trim: true,
       lowercase: true,
     },
-    firstname: {
+    firstName: {
       type: String,
       required: [true, 'Please enter your first name.'],
       minLength: [2, 'Your first name must be at least 2 characters long.'],
@@ -52,7 +52,7 @@ const UserSchema = new Schema<IUser>(
       ],
       trim: true,
     },
-    lastname: {
+    lastName: {
       type: String,
       required: [true, 'Please enter your last name.'],
       maxlength: [20, 'Your last name cannot exceed 20 characters.'],

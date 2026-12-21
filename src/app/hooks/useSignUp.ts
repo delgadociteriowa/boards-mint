@@ -30,8 +30,8 @@ export const useSignUp = () => {
 
     const trimmedEmail = email.trim();
     const trimmedUsername = username.trim();
-    const trimmedFirstname = firstName.trim();
-    const trimmedLastname = lastName.trim();
+    const trimmedFirstName = firstName.trim();
+    const trimmedLastName = lastName.trim();
     const trimmedPassword = password.trim();
 
     // basic mail
@@ -104,30 +104,30 @@ export const useSignUp = () => {
       return;
     }
 
-    // Firstname validations
+    // FirstName validations
 
-    if (!firstName || trimmedFirstname.length === 0) {
+    if (!firstName || trimmedFirstName.length === 0) {
       toast.warning('Warning', {
         description: 'Please enter your first name.',
       });
       return;
     }
 
-    if (trimmedFirstname.length < 2) {
+    if (trimmedFirstName.length < 2) {
       toast.warning('Warning', {
         description: 'Your first name must be at least 2 characters long.',
       });
       return;
     }
 
-    if (trimmedFirstname.length > 20) {
+    if (trimmedFirstName.length > 20) {
       toast.warning('Warning', {
         description: 'Your first name cannot exceed 20 characters.',
       });
       return;
     }
 
-    if (!namesRegex.test(trimmedFirstname)) {
+    if (!namesRegex.test(trimmedFirstName)) {
       toast.warning('Warning', {
         description:
           'Your first name can only contain letters, numbers, underscores, and hyphens.',
@@ -135,16 +135,16 @@ export const useSignUp = () => {
       return;
     }
 
-    // Laststname validations
+    // LaststName validations
 
-    if (trimmedLastname.length > 20) {
+    if (trimmedLastName.length > 20) {
       toast.warning('Warning', {
         description: 'Your last name cannot exceed 20 characters.',
       });
       return;
     }
 
-    if (!namesRegex.test(trimmedLastname)) {
+    if (!namesRegex.test(trimmedLastName)) {
       toast.warning('Warning', {
         description:
           'Your last name can only contain letters, numbers, underscores and hyphens.',
@@ -197,8 +197,8 @@ export const useSignUp = () => {
       signUp({
         email: trimmedEmail,
         username: trimmedUsername,
-        firstname: trimmedFirstname,
-        lastname: trimmedLastname,
+        firstName: trimmedFirstName,
+        lastName: trimmedLastName,
         password: trimmedPassword,
       }),
     );

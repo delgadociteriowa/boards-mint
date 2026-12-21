@@ -1,6 +1,6 @@
-import NextAuth from "next-auth";
+import 'next-auth';
 
-declare module "next-auth" {
+declare module 'next-auth' {
   interface User {
     id: string;
     username: string;
@@ -11,13 +11,13 @@ declare module "next-auth" {
       id: string;
       username: string;
       email: string | null;
-      firstname: string;
-      lastname: string;
+      firstName: string;
+      lastName: string;
     };
   }
 }
 
-declare module "next-auth/jwt" {
+declare module 'next-auth/jwt' {
   interface JWT {
     id: string;
     username: string;

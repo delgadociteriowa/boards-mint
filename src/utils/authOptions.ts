@@ -112,7 +112,7 @@ export const authOptions: NextAuthOptions = {
         }
 
         const fullName = profile.name ?? '';
-        const [firstname = '', lastname = ''] = fullName.split(' ');
+        const [firstName = '', lastName = ''] = fullName.split(' ');
 
         let baseUsername =
           profile.name?.replace(/\s+/g, '').toLowerCase().slice(0, 20) ??
@@ -144,8 +144,8 @@ export const authOptions: NextAuthOptions = {
         await User.create({
           email: profile.email,
           username,
-          firstname,
-          lastname,
+          firstName,
+          lastName,
           password: hashedPassword,
           emailVerified: true,
         });
@@ -187,8 +187,8 @@ export const authOptions: NextAuthOptions = {
         ...session.user,
         id: token.id as string,
         username: token.username as string,
-        firstname: user.firstname,
-        lastname: user.lastname,
+        firstName: user.firstName,
+        lastName: user.lastName,
         email: (token.email as string) ?? session.user?.email,
       };
 

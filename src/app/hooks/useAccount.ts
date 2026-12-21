@@ -5,8 +5,8 @@ import {
   deleteUser,
   logout,
   setEditingField,
-  setFirstname,
-  setLastname,
+  setFirstName,
+  setLastName,
   syncUserData,
   updateUser,
   updateUserPassword,
@@ -18,7 +18,7 @@ import { useEffect } from 'react';
 
 export const useAccount = () => {
   const dispatch = useAppDispatch();
-  const { userName, email, firstname, lastname, editingField } = useAppSelector(
+  const { userName, email, firstName, lastName, editingField } = useAppSelector(
     (state) => state.user,
   );
 
@@ -38,8 +38,8 @@ export const useAccount = () => {
         dispatch(
           syncUserData({
             userName: session.user.username,
-            firstname: session.user.firstname,
-            lastname: session.user.lastname,
+            firstName: session.user.firstName,
+            lastName: session.user.lastName,
             email: session.user.email || '',
           }),
         );
@@ -48,15 +48,15 @@ export const useAccount = () => {
     syncSessionToState();
   }, [status, session, dispatch, router]);
 
-  const updateFirstname = (value: string) => {
-    dispatch(setFirstname(value));
+  const updateFirstName = (value: string) => {
+    dispatch(setFirstName(value));
   };
 
-  const updateLastname = (value: string) => {
-    dispatch(setLastname(value));
+  const updateLastName = (value: string) => {
+    dispatch(setLastName(value));
   };
 
-  const startEditing = (field: 'firstname' | 'lastname') => {
+  const startEditing = (field: 'firstName' | 'lastName') => {
     dispatch(setEditingField(field));
   };
 
@@ -64,10 +64,10 @@ export const useAccount = () => {
     dispatch(setEditingField(null));
   };
 
-  const handleSave = async (field: 'firstname' | 'lastname') => {
+  const handleSave = async (field: 'firstName' | 'lastName') => {
     const updateOptions = {
-      firstname: firstname,
-      lastname: lastname,
+      firstName: firstName,
+      lastName: lastName,
     };
 
     const payload = {
@@ -111,11 +111,11 @@ export const useAccount = () => {
   return {
     userName,
     email,
-    firstname,
-    lastname,
+    firstName,
+    lastName,
     editingField,
-    updateFirstname,
-    updateLastname,
+    updateFirstName,
+    updateLastName,
     startEditing,
     stopEditing,
     handleSave,

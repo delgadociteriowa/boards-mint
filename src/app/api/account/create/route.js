@@ -22,12 +22,12 @@ export async function POST(req) {
       );
     }
 
-    const { email, username, firstname, lastname, password } = await req.json();
+    const { email, username, firstName, lastName, password } = await req.json();
 
     const trimmedEmail = email.trim();
     const trimmedUsername = username.trim();
-    const trimmedFirstname = firstName.trim();
-    const trimmedLastname = lastName.trim();
+    const trimmedFirstName = firstName.trim();
+    const trimmedLastName = lastName.trim();
     const trimmedPassword = password.trim();
 
     // basic mail
@@ -138,9 +138,9 @@ export async function POST(req) {
       );
     }
 
-    // Firstname validations
+    // FirstName validations
 
-    if (!firstName || trimmedFirstname.length === 0) {
+    if (!firstName || trimmedFirstName.length === 0) {
       return Response.json(
         {
           message: 'Please enter your first name.',
@@ -149,7 +149,7 @@ export async function POST(req) {
       );
     }
 
-    if (trimmedFirstname.length < 2) {
+    if (trimmedFirstName.length < 2) {
       return Response.json(
         {
           message: 'Your first name must be at least 2 characters long.',
@@ -158,7 +158,7 @@ export async function POST(req) {
       );
     }
 
-    if (trimmedFirstname.length > 20) {
+    if (trimmedFirstName.length > 20) {
       return Response.json(
         {
           message: 'Your first name cannot exceed 20 characters.',
@@ -167,7 +167,7 @@ export async function POST(req) {
       );
     }
 
-    if (!namesRegex.test(trimmedFirstname)) {
+    if (!namesRegex.test(trimmedFirstName)) {
       return Response.json(
         {
           message:
@@ -177,9 +177,9 @@ export async function POST(req) {
       );
     }
 
-    // Lastname validations
+    // LastName validations
 
-    if (trimmedLastname.length > 20) {
+    if (trimmedLastName.length > 20) {
       return Response.json(
         {
           message: 'Your last name cannot exceed 20 characters.',
@@ -188,7 +188,7 @@ export async function POST(req) {
       );
     }
 
-    if (!namesRegex.test(trimmedLastname)) {
+    if (!namesRegex.test(trimmedLastName)) {
       return Response.json(
         {
           message:
@@ -245,8 +245,8 @@ export async function POST(req) {
     const newUser = await User.create({
       email,
       username,
-      firstname,
-      lastname,
+      firstName,
+      lastName,
       password: hashedPassword,
       emailVerified: false,
       verificationToken,

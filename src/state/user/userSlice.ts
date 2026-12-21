@@ -15,7 +15,7 @@ export const signUp = createAsyncThunk<
   SignUpState,
   { rejectValue: string }
 >('user/signUp', async (SignUpState, { rejectWithValue }) => {
-  const { email, username, firstname, lastname, password } = SignUpState;
+  const { email, username, firstName, lastName, password } = SignUpState;
   try {
     const res = await fetch(`/api/account/create`, {
       method: 'POST',
@@ -25,8 +25,8 @@ export const signUp = createAsyncThunk<
       body: JSON.stringify({
         email,
         username,
-        firstname,
-        lastname,
+        firstName,
+        lastName,
         password,
       }),
     });
@@ -150,8 +150,8 @@ const initialState: UserStateType = {
   password: '',
   userName: '',
   email: '',
-  firstname: '',
-  lastname: '',
+  firstName: '',
+  lastName: '',
   editingField: null,
   loading: false,
   error: '',
@@ -172,23 +172,23 @@ const userSlice = createSlice({
     clearError: (state) => {
       state.error = '';
     },
-    setFirstname: (state, action: PayloadAction<string>) => {
-      const trimFirstname = action.payload.trim();
-      state.firstname = trimFirstname;
+    setFirstName: (state, action: PayloadAction<string>) => {
+      const trimFirstName = action.payload.trim();
+      state.firstName = trimFirstName;
     },
-    setLastname: (state, action: PayloadAction<string>) => {
-      const trimLastname = action.payload.trim();
-      state.lastname = trimLastname;
+    setLastName: (state, action: PayloadAction<string>) => {
+      const trimLastName = action.payload.trim();
+      state.lastName = trimLastName;
     },
     syncUserData: (state, action: PayloadAction<SyncUser>) => {
       state.userName = action.payload.userName;
-      state.firstname = action.payload.firstname;
-      state.lastname = action.payload.lastname;
+      state.firstName = action.payload.firstName;
+      state.lastName = action.payload.lastName;
       state.email = action.payload.email;
     },
     setEditingField: (
       state,
-      action: PayloadAction<'firstname' | 'lastname' | null>,
+      action: PayloadAction<'firstName' | 'lastName' | null>,
     ) => {
       state.editingField = action.payload;
     },
@@ -253,8 +253,8 @@ const userSlice = createSlice({
         state.password = '';
         state.userName = '';
         state.email = '';
-        state.firstname = '';
-        state.lastname = '';
+        state.firstName = '';
+        state.lastName = '';
         state.editingField = null;
         state.loading = false;
         state.error = '';
@@ -272,8 +272,8 @@ const userSlice = createSlice({
         state.password = '';
         state.userName = '';
         state.email = '';
-        state.firstname = '';
-        state.lastname = '';
+        state.firstName = '';
+        state.lastName = '';
         state.editingField = null;
         state.loading = false;
         state.error = '';
@@ -290,8 +290,8 @@ export const {
   setPassword,
   clearError,
   syncUserData,
-  setFirstname,
-  setLastname,
+  setFirstName,
+  setLastName,
   setEditingField,
 } = userSlice.actions;
 

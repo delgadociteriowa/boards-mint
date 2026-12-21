@@ -12,17 +12,17 @@ const AccountFields = () => {
   const {
     userName,
     email,
-    firstname,
-    lastname,
+    firstName,
+    lastName,
     editingField,
-    updateFirstname,
-    updateLastname,
+    updateFirstName,
+    updateLastName,
     startEditing,
     stopEditing,
     handleSave,
   } = useAccount();
-  const isEditingFirst = editingField === 'firstname';
-  const isEditingLast = editingField === 'lastname';
+  const isEditingFirst = editingField === 'firstName';
+  const isEditingLast = editingField === 'lastName';
   return (
     <>
       {status === 'loading' ? (
@@ -35,21 +35,21 @@ const AccountFields = () => {
           <Line />
           <AccountEditableField
             label='first name'
-            value={firstname ?? '-'}
+            value={firstName ?? '-'}
             editing={isEditingFirst}
-            onChange={(value) => updateFirstname(value)}
-            onEdit={() => startEditing('firstname')}
-            onSave={() => handleSave('firstname')}
+            onChange={(value) => updateFirstName(value)}
+            onEdit={() => startEditing('firstName')}
+            onSave={() => handleSave('firstName')}
             onCancel={() => stopEditing()}
           />
           <Line />
           <AccountEditableField
             label='last name'
-            value={lastname ?? '-'}
+            value={lastName ?? '-'}
             editing={isEditingLast}
-            onChange={(value) => updateLastname(value)}
-            onEdit={() => startEditing('lastname')}
-            onSave={() => handleSave('lastname')}
+            onChange={(value) => updateLastName(value)}
+            onEdit={() => startEditing('lastName')}
+            onSave={() => handleSave('lastName')}
             onCancel={() => stopEditing()}
           />
           <Line />

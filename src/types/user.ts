@@ -3,9 +3,9 @@ export interface UserStateType {
   password: string;
   userName: string;
   email: string;
-  firstname: string;
-  lastname: string;
-  editingField: 'firstname' | 'lastname' | null;
+  firstName: string;
+  lastName: string;
+  editingField: 'firstName' | 'lastName' | null;
   loading: boolean;
   error: string;
 }
@@ -13,8 +13,8 @@ export interface UserStateType {
 export interface SignUpState {
   email: string;
   username: string;
-  firstname: string;
-  lastname: string;
+  firstName: string;
+  lastName: string;
   password: string;
 }
 
@@ -25,14 +25,14 @@ export interface LoginState {
 
 export interface SyncUser {
   userName: string;
-  firstname: string;
-  lastname: string;
+  firstName: string;
+  lastName: string;
   email: string;
 }
 
 export type UpdateUser = Partial<{
-  firstname: string;
-  lastname: string;
+  firstName: string;
+  lastName: string;
 }>;
 
 export interface UpdateUserPassword {

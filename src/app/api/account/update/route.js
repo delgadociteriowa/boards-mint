@@ -11,19 +11,19 @@ export async function PATCH(req) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const { firstname, lastname } = await req.json();
+  const { firstName, lastName } = await req.json();
 
   const updated = await User.findByIdAndUpdate(
     session.user.id,
     {
-      ...(firstname !== undefined && { firstname }),
-      ...(lastname !== undefined && { lastname }),
+      ...(firstName !== undefined && { firstName }),
+      ...(lastName !== undefined && { lastName }),
     },
     { new: true },
   );
 
   return Response.json({
-    firstname: updated.firstname,
-    lastname: updated.lastname,
+    firstName: updated.firstName,
+    lastName: updated.lastName,
   });
 }
