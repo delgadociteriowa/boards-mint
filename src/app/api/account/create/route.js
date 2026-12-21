@@ -22,7 +22,26 @@ export async function POST(req) {
       );
     }
 
-    const { email, username, firstName, lastName, password } = await req.json();
+    const {
+      email = '',
+      username = '',
+      firstName = '',
+      lastName = '',
+      password = '',
+    } = await req.json();
+
+    if (
+      typeof email !== 'string' ||
+      typeof username !== 'string' ||
+      typeof firstName !== 'string' ||
+      typeof lastName !== 'string' ||
+      typeof password !== 'string'
+    ) {
+      return Response.json(
+        { message: 'Invalid registration data.' },
+        { status: 400 },
+      );
+    }
 
     const trimmedEmail = email.trim();
     const trimmedUsername = username.trim();
@@ -188,7 +207,8 @@ export async function POST(req) {
       );
     }
 
-    if (!namesRegex.test(trimmedLastName)) {
+    if (trimmedLastName.length >= 1 && !namesRegex.test(trimmedLastName)) {
+      console.log(trimmedLastName);
       return Response.json(
         {
           message:

@@ -56,10 +56,12 @@ const UserSchema = new Schema<IUser>(
       type: String,
       required: [true, 'Please enter your last name.'],
       maxlength: [20, 'Your last name cannot exceed 20 characters.'],
-      match: [
-        /^[\p{L}' -]*$/u,
-        'The second name can only contain letters, spaces, apostrophes and hyphens.',
-      ],
+      validate: {
+        validator: (value: string) =>
+          value.length === 0 || /^[\p{L}' -]+$/u.test(value),
+        message:
+          'Your last name can only contain letters, spaces, apostrophes and hyphens.',
+      },
       trim: true,
     },
     password: {

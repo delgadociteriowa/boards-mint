@@ -144,7 +144,7 @@ export const useSignUp = () => {
       return;
     }
 
-    if (!namesRegex.test(trimmedLastName)) {
+    if (trimmedLastName.length >= 1 && !namesRegex.test(trimmedLastName)) {
       toast.warning('Warning', {
         description:
           'Your last name can only contain letters, numbers, underscores and hyphens.',
