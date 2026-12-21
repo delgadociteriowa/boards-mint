@@ -13,7 +13,7 @@ const SignUpField = ({
   label,
   type = 'text',
   required = false,
-  minLength = 3,
+  minLength = 0,
   maxLength = 50,
   value,
   onChange,
