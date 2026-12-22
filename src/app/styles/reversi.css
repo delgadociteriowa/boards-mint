@@ -64,6 +64,7 @@
   width: min(90vw, 64vh);
   max-width: 100%;
   aspect-ratio: 1;
+  @apply bg-stone-700 p-3 gap-0.5;
 }
 
 .board-areas-reversi > div {
