@@ -30,7 +30,7 @@
 }
 
 .chess-piece-white:hover {
-  @apply text-stone-50 scale-105;
+  @apply text-stone-50 -translate-y-1;
   filter: drop-shadow(0 4px 4px rgba(13, 25, 24, 0.55));
 }
 
@@ -40,6 +40,14 @@
 }
 
 .chess-piece-black:hover {
-  @apply text-stone-700 scale-105;
+  @apply text-stone-700 -translate-y-1;
+  filter: drop-shadow(0 4px 4px rgba(13, 25, 24, 0.55));
+}
+
+.selected-sqr {
+  @apply ring-4 ring-stone-100 z-10 -translate-y-1;
+}
+.selected-piece {
+  @apply -translate-y-1;
   filter: drop-shadow(0 4px 4px rgba(13, 25, 24, 0.55));
 }

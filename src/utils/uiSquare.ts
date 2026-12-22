@@ -23,9 +23,13 @@ export const createSquareStyle = (
 
   let pointer = '';
 
+  let selectedSqr = '';
+
   if (cell.selected) {
-    color = 'bg-slate-400 hover:bg-slate-500';
-  } else if (game === 'go') {
+    selectedSqr = 'selected-sqr';
+  }
+
+  if (game === 'go') {
     color = `${squareColors.go}`;
   } else if (game === 'reversi') {
     color = `${squareColors.reversi}`;
@@ -82,7 +86,7 @@ export const createSquareStyle = (
   }
 
   // se retorna el color y el pointer, cuando se puede retornar solo el color y en otra el pointer
-  let squareStyle = `${color} ${pointer}`;
+  let squareStyle = `${color} ${pointer} ${selectedSqr}`;
   return squareStyle;
 };
 
