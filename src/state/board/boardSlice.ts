@@ -5,6 +5,7 @@ import {
   Piece,
   SelectedGame,
   SelectedSquare,
+  StoneMode,
 } from '../../types/board';
 import {
   benchesAreFilled,
@@ -39,6 +40,7 @@ const initialState: BoardStateType = {
   id: '',
   owner: '',
   selectedGame: '',
+  stoneMode: 'alternating',
   gameGrid: [],
   selectedSqr: [null, null],
   phaseTwo: false,
@@ -60,6 +62,20 @@ const boardSlice = createSlice({
   reducers: {
     selectGame: (state, action: PayloadAction<SelectedGame>) => {
       state.selectedGame = action.payload;
+      state.stoneMode = 'alternating';
+    },
+    cycleStoneMode: (state) => {
+      if (state.selectedGame !== 'go' && state.selectedGame !== 'reversi') {
+        return;
+      }
+
+      const nextMode: Record<StoneMode, StoneMode> = {
+        alternating: 'one',
+        one: 'two',
+        two: 'alternating',
+      };
+      state.stoneMode = nextMode[state.stoneMode];
+      state.phaseTwo = false;
     },
     buildSyncGrid: (state) => {
       const grid = buildGameGrid(state.selectedGame);
@@ -71,6 +87,26 @@ const boardSlice = createSlice({
         .split('-')
         .map((n) => Number(n));
       const square = state.gameGrid[row]?.[col];
+
+      if (
+        (state.selectedGame === 'go' || state.selectedGame === 'reversi') &&
+        state.stoneMode !== 'alternating'
+      ) {
+        if (square.piece === '') {
+          square.piece = 'genericPiece';
+          square.pieceType = state.stoneMode;
+          square.flipped = false;
+        } else if (square.pieceType === state.stoneMode) {
+          square.piece = '';
+          square.pieceType = '';
+          square.flipped = false;
+        } else {
+          square.pieceType = state.stoneMode;
+          square.flipped = false;
+        }
+        state.phaseTwo = false;
+        return;
+      }
 
       if (square.piece === '') {
         square.piece = 'genericPiece';
@@ -188,6 +224,7 @@ const boardSlice = createSlice({
     },
     closeGame: (state) => {
       state.selectedGame = '';
+      state.stoneMode = 'alternating';
       state.id = '';
       state.gameGrid = [];
       state.selectedSqr = [null, null];
@@ -266,6 +303,7 @@ const boardSlice = createSlice({
 
 export const {
   selectGame,
+  cycleStoneMode,
   buildSyncGrid,
   flipPiece,
   movePiece,

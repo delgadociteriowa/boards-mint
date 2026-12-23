@@ -7,8 +7,12 @@ import {
   RotateCcw,
   Save,
 } from 'lucide-react';
+import { SelectedGame, StoneMode } from '@/types/board';
 
 interface ToolbarActionsProps {
+  selectedGame: SelectedGame;
+  stoneMode: StoneMode;
+  onCycleStoneMode: () => void;
   session: boolean;
   roomId: string | null;
   socketActive: boolean;
@@ -26,6 +30,9 @@ interface ToolbarActionsProps {
 }
 
 const ToolbarActions = ({
+  selectedGame,
+  stoneMode,
+  onCycleStoneMode,
   session,
   roomId,
   socketActive,
@@ -41,8 +48,41 @@ const ToolbarActions = ({
   onLeaveRoom,
   onOpenHelp,
 }: ToolbarActionsProps) => {
+  const stoneModeLabel =
+    stoneMode === 'alternating'
+      ? 'alternating'
+      : stoneMode === 'one'
+        ? 'white'
+        : 'black';
+
   return (
     <div className='toolsbar-main'>
+      {(selectedGame === 'go' || selectedGame === 'reversi') && (
+        <button
+          type='button'
+          title={`Stone mode: ${stoneModeLabel}`}
+          aria-label={`Stone mode: ${stoneModeLabel}`}
+          className='toolsbar-btn'
+          onClick={onCycleStoneMode}
+        >
+          <span
+            aria-hidden='true'
+            style={{
+              display: 'block',
+              width: '16px',
+              height: '16px',
+              borderRadius: '50%',
+              background:
+                stoneMode === 'alternating'
+                  ? 'linear-gradient(to right, #292524 50%, #f5f5f4 50%)'
+                  : stoneMode === 'one'
+                    ? '#f5f5f4'
+                    : '#292524',
+            }}
+          />
+        </button>
+      )}
+
       {session && !roomId && (
         <>
           <button

@@ -1,5 +1,6 @@
 import boardReducer, {
   buildSyncGrid,
+  cycleStoneMode,
   flipPiece,
   movePiece,
   selectGame,
@@ -27,6 +28,49 @@ describe('Go stone interaction', () => {
     expect(state.gameGrid.flat().filter((square) => square.piece)).toHaveLength(
       1,
     );
+  });
+});
+
+describe('Go and Reversi stone mode', () => {
+  it('places white stones and converts black stones to white in white mode', () => {
+    let state = boardReducer(undefined, selectGame('reversi'));
+    state = boardReducer(state, buildSyncGrid());
+    state = boardReducer(state, cycleStoneMode());
+
+    state = boardReducer(state, flipPiece('sqr3-3'));
+    expect(state.gameGrid[3][3].pieceType).toBe('one');
+
+    state = boardReducer(state, flipPiece('sqr0-0'));
+    expect(state.gameGrid[0][0].pieceType).toBe('one');
+    state = boardReducer(state, flipPiece('sqr0-0'));
+    expect(state.gameGrid[0][0].piece).toBe('');
+  });
+
+  it('places black stones and converts white stones to black in black mode', () => {
+    let state = boardReducer(undefined, selectGame('reversi'));
+    state = boardReducer(state, buildSyncGrid());
+    state = boardReducer(state, cycleStoneMode());
+    state = boardReducer(state, cycleStoneMode());
+
+    state = boardReducer(state, flipPiece('sqr3-4'));
+    expect(state.gameGrid[3][4].pieceType).toBe('two');
+
+    state = boardReducer(state, flipPiece('sqr0-0'));
+    expect(state.gameGrid[0][0].pieceType).toBe('two');
+    state = boardReducer(state, flipPiece('sqr0-0'));
+    expect(state.gameGrid[0][0].piece).toBe('');
+  });
+
+  it('cycles back to alternating mode and ignores mode cycling for other games', () => {
+    let state = boardReducer(undefined, selectGame('go'));
+    state = boardReducer(state, cycleStoneMode());
+    state = boardReducer(state, cycleStoneMode());
+    state = boardReducer(state, cycleStoneMode());
+    expect(state.stoneMode).toBe('alternating');
+
+    state = boardReducer(state, selectGame('chess'));
+    state = boardReducer(state, cycleStoneMode());
+    expect(state.stoneMode).toBe('alternating');
   });
 });
 

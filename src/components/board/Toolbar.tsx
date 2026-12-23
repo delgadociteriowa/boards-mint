@@ -2,7 +2,11 @@
 
 import useBoardAutoSave from '@/app/hooks/useBoardAutoSave';
 import { useSocket } from '@/app/hooks/useSocket';
-import { buildSyncGrid, setChangeFromSocket } from '@/state/board/boardSlice';
+import {
+  buildSyncGrid,
+  cycleStoneMode,
+  setChangeFromSocket,
+} from '@/state/board/boardSlice';
 import { addBoard, updateBoard } from '@/state/board/boardThunks';
 import { useAppDispatch, useAppSelector } from '@/state/hooks';
 import { useSession } from 'next-auth/react';
@@ -21,6 +25,7 @@ const Toolbar = () => {
     phaseTwo,
     gameGrid,
     selectedGame,
+    stoneMode,
     updatedAt,
     socketActive,
     shareDelay,
@@ -135,6 +140,9 @@ const Toolbar = () => {
   return (
     <>
       <ToolbarActions
+        selectedGame={selectedGame}
+        stoneMode={stoneMode}
+        onCycleStoneMode={() => dispatch(cycleStoneMode())}
         session={!!session}
         roomId={roomId}
         socketActive={socketActive}

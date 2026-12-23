@@ -1,5 +1,6 @@
 export type PieceType = 'one' | 'two' | '';
 export type ReversiPieceType = 'one' | 'two';
+export type StoneMode = 'alternating' | 'one' | 'two';
 export type Piece =
   | '♟'
   | '♜'
@@ -55,6 +56,7 @@ export interface BoardStateType {
   id: string;
   owner: string;
   selectedGame: SelectedGame;
+  stoneMode: StoneMode;
   gameGrid: Grid;
   selectedSqr: SelectedSquare;
   phaseTwo: boolean;
