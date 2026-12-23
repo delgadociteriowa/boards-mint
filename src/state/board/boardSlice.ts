@@ -70,9 +70,9 @@ const boardSlice = createSlice({
       }
 
       const nextMode: Record<StoneMode, StoneMode> = {
-        alternating: 'one',
-        one: 'two',
-        two: 'alternating',
+        alternating: 'two',
+        two: 'one',
+        one: 'alternating',
       };
       state.stoneMode = nextMode[state.stoneMode];
       state.phaseTwo = false;

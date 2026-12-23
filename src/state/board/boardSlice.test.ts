@@ -32,31 +32,31 @@ describe('Go stone interaction', () => {
 });
 
 describe('Go and Reversi stone mode', () => {
-  it('places white stones and converts black stones to white in white mode', () => {
+  it('places black stones and converts white stones to black in black mode', () => {
     let state = boardReducer(undefined, selectGame('reversi'));
     state = boardReducer(state, buildSyncGrid());
     state = boardReducer(state, cycleStoneMode());
 
     state = boardReducer(state, flipPiece('sqr3-3'));
-    expect(state.gameGrid[3][3].pieceType).toBe('one');
+    expect(state.gameGrid[3][3].pieceType).toBe('two');
 
     state = boardReducer(state, flipPiece('sqr0-0'));
-    expect(state.gameGrid[0][0].pieceType).toBe('one');
+    expect(state.gameGrid[0][0].pieceType).toBe('two');
     state = boardReducer(state, flipPiece('sqr0-0'));
     expect(state.gameGrid[0][0].piece).toBe('');
   });
 
-  it('places black stones and converts white stones to black in black mode', () => {
+  it('places white stones and converts black stones to white in white mode', () => {
     let state = boardReducer(undefined, selectGame('reversi'));
     state = boardReducer(state, buildSyncGrid());
     state = boardReducer(state, cycleStoneMode());
     state = boardReducer(state, cycleStoneMode());
 
     state = boardReducer(state, flipPiece('sqr3-4'));
-    expect(state.gameGrid[3][4].pieceType).toBe('two');
+    expect(state.gameGrid[3][4].pieceType).toBe('one');
 
     state = boardReducer(state, flipPiece('sqr0-0'));
-    expect(state.gameGrid[0][0].pieceType).toBe('two');
+    expect(state.gameGrid[0][0].pieceType).toBe('one');
     state = boardReducer(state, flipPiece('sqr0-0'));
     expect(state.gameGrid[0][0].piece).toBe('');
   });
