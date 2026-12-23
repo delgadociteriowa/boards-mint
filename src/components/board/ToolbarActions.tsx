@@ -139,7 +139,7 @@ const ToolbarActions = ({
               borderRadius: '50%',
               background:
                 stoneMode === 'alternating'
-                  ? 'linear-gradient(to right, #f5f5f4 50%, #292524 50%)'
+                  ? 'linear-gradient(to right, #292524 50%, #f5f5f4 50%)'
                   : stoneMode === 'one'
                     ? '#f5f5f4'
                     : '#292524',
