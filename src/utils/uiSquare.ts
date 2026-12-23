@@ -115,7 +115,7 @@ export const createPieceStyle = (cell: Square, game: SelectedGame): string => {
       return `${cell.pieceType === 'one' ? 'reversi-white' : 'reversi-black'} reversi-piece`;
     }
     if (game === 'go') {
-      return `${cell.pieceType === 'one' ? 'go-black' : 'go-white'} go-piece`;
+      return `${cell.pieceType === 'one' ? 'go-white' : 'go-black'} go-piece`;
     }
     return `${cell.pieceType.includes('one') ? 'checker-p2' : 'checker-p1'} checker-piece`;
   }
