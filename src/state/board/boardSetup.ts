@@ -202,7 +202,7 @@ const buildReversiGrid = (): Grid => {
           return {
             id: `sqr${rowIndex}-${colIndex}`,
             piece: isOccupied ? 'genericPiece' : '',
-            pieceType: isOccupied ? (isWhite ? 'one' : 'two') : '',
+            pieceType: isOccupied ? (isWhite ? 'two' : 'one') : '',
             selected: false,
             reversiFlipped: false,
           };

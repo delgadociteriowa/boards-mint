@@ -1,3 +1,4 @@
+import { SelectedGame, StoneMode } from '@/types/board';
 import {
   CircleHelp,
   Globe,
@@ -7,7 +8,6 @@ import {
   RotateCcw,
   Save,
 } from 'lucide-react';
-import { SelectedGame, StoneMode } from '@/types/board';
 
 interface ToolbarActionsProps {
   selectedGame: SelectedGame;
@@ -57,32 +57,6 @@ const ToolbarActions = ({
 
   return (
     <div className='toolsbar-main'>
-      {(selectedGame === 'go' || selectedGame === 'reversi') && (
-        <button
-          type='button'
-          title={`Stone mode: ${stoneModeLabel}`}
-          aria-label={`Stone mode: ${stoneModeLabel}`}
-          className='toolsbar-btn'
-          onClick={onCycleStoneMode}
-        >
-          <span
-            aria-hidden='true'
-            style={{
-              display: 'block',
-              width: '16px',
-              height: '16px',
-              borderRadius: '50%',
-              background:
-                stoneMode === 'alternating'
-                  ? 'linear-gradient(to right, #292524 50%, #f5f5f4 50%)'
-                  : stoneMode === 'one'
-                    ? '#f5f5f4'
-                    : '#292524',
-            }}
-          />
-        </button>
-      )}
-
       {session && !roomId && (
         <>
           <button
@@ -145,6 +119,32 @@ const ToolbarActions = ({
           disabled={activeToast}
         >
           <LogOut className='w-5 h-5' />
+        </button>
+      )}
+
+      {(selectedGame === 'go' || selectedGame === 'reversi') && (
+        <button
+          type='button'
+          title={`Stone mode: ${stoneModeLabel}`}
+          aria-label={`Stone mode: ${stoneModeLabel}`}
+          className='toolsbar-btn'
+          onClick={onCycleStoneMode}
+        >
+          <span
+            aria-hidden='true'
+            style={{
+              display: 'block',
+              width: '16px',
+              height: '16px',
+              borderRadius: '50%',
+              background:
+                stoneMode === 'alternating'
+                  ? 'linear-gradient(to right, #f5f5f4 50%, #292524 50%)'
+                  : stoneMode === 'one'
+                    ? '#f5f5f4'
+                    : '#292524',
+            }}
+          />
         </button>
       )}
 
