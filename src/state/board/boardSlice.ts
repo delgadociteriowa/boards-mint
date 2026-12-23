@@ -111,7 +111,7 @@ const boardSlice = createSlice({
       if (square.piece === '') {
         square.piece = 'genericPiece';
         square.flipped = false;
-        square.pieceType = !state.phaseTwo ? 'one' : 'two';
+        square.pieceType = !state.phaseTwo ? 'two' : 'one';
         state.phaseTwo = !state.phaseTwo;
       } else if (!square.flipped) {
         square.flipped = true;
