@@ -1,6 +1,6 @@
 'use client';
 
-import { useBoard } from '@/app/hooks/useBoard';
+import { useBoard } from '@/hooks/useBoard';
 import { SelectedGame } from '@/types/board';
 
 import ErrorComponent from '../visuals/ErrorComponent';

@@ -1,8 +1,8 @@
 'use client';
 
-import { useSavedBoards } from '@/app/hooks/useSavedBoards';
 import SavedCard from '@/components/saved/SavedCard';
 import Spinner from '@/components/visuals/Spinner';
+import { useSavedBoards } from '@/hooks/useSavedBoards';
 import formatDate from '@/utils/formatDate';
 
 const SavedList = () => {

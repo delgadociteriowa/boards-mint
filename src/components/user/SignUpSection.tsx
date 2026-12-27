@@ -1,6 +1,6 @@
 'use client';
 
-import { useSignUp } from '@/app/hooks/useSignUp';
+import { useSignUp } from '@/hooks/useSignUp';
 import { Toaster } from 'sonner';
 import Line from '../visuals/Line';
 import SectionTitle from '../visuals/SectionTitle';

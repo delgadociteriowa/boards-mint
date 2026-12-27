@@ -1,6 +1,6 @@
 'use client';
 
-import { useAccount } from '@/app/hooks/useAccount';
+import { useAccount } from '@/hooks/useAccount';
 import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 

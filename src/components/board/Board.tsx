@@ -1,6 +1,6 @@
 'use client';
 
-import useChessMoveAnimation from '@/app/hooks/useChessMoveAnimation';
+import useChessMoveAnimation from '@/hooks/useChessMoveAnimation';
 import { Grid, SelectedGame, Square } from '@/types/board';
 import { createPieceStyle, createSquareStyle } from '@/utils/uiSquare';
 import BoardSquare from './BoardSquare';

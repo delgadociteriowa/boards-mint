@@ -1,7 +1,7 @@
 'use client';
 
-import useBoardAutoSave from '@/app/hooks/useBoardAutoSave';
-import { useSocket } from '@/app/hooks/useSocket';
+import useBoardAutoSave from '@/hooks/useBoardAutoSave';
+import { useSocket } from '@/hooks/useSocket';
 import {
   buildSyncGrid,
   cycleStoneMode,

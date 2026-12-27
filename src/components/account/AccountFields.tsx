@@ -1,6 +1,6 @@
 'use client';
 
-import { useAccount } from '@/app/hooks/useAccount';
+import { useAccount } from '@/hooks/useAccount';
 import { useSession } from 'next-auth/react';
 import Line from '../visuals/Line';
 import Spinner from '../visuals/Spinner';

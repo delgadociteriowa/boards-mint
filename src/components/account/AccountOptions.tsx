@@ -1,5 +1,5 @@
 'use client';
-import { useAccount } from '@/app/hooks/useAccount';
+import { useAccount } from '@/hooks/useAccount';
 import Link from 'next/link';
 
 const AccountOptions = () => {

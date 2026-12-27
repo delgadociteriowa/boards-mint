@@ -1,7 +1,7 @@
 'use client';
 
-import { useLogin } from '@/app/hooks/useLogin';
 import GoogleLogo from '@/assets/b-google.png';
+import { useLogin } from '@/hooks/useLogin';
 import { Eye, EyeOff } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
