@@ -34,9 +34,16 @@ const Navigation = () => {
     >
       <Link
         href='/'
-        className='mr-auto font-brand text-2xl text-stone-600 no-underline z-40'
+        className='mr-auto flex items-center font-brand text-2xl text-stone-600 no-underline z-40'
       >
-        ♞BOARDS-NOW{' '}
+        <Image
+          src='/logo-main.svg'
+          alt='BOARDS-NOW'
+          width={180}
+          height={36}
+          priority
+          className='h-6 w-auto'
+        />
         <span className='inline font-texts ml-1 uppercase tracking-[1px] text-stone-600 text-[.75rem] font-semibold'>
           {selectedGame}
         </span>

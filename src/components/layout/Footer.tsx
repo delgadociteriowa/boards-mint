@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 interface FooterLink {
@@ -42,14 +43,24 @@ const Footer = () => {
   return (
     <footer className='bg-stone-800 text-stone-300'>
       <nav className='w-[90%] mx-auto max-w-300 py-6 flex flex-col gap-8 items-center md:flex-row'>
-        {navLinks.map((link) => (
+        {navLinks.map((link, index) => (
           <Link
             key={link.text}
             href={link.href}
             className={link.className}
             target={link.target}
           >
-            {link.text}
+            {index === 0 ? (
+              <Image
+                src='/logo-footer.svg'
+                alt='BOARDS-NOW'
+                width={180}
+                height={36}
+                className='h-5 w-auto'
+              />
+            ) : (
+              link.text
+            )}
           </Link>
         ))}
       </nav>

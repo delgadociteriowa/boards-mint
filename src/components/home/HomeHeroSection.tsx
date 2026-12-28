@@ -1,12 +1,27 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const HomeHeroSection = () => {
   return (
     <section className='home-hero-section appear__main__element'>
-      <h1 className='home-hero-title '>BOARDS-NOW</h1>
+      <Image
+        src='/logo-text-hero.svg'
+        alt='BOARDS-NOW'
+        width={500}
+        height={120}
+        priority
+        className='m-auto w-auto h-9'
+      />
       <div className='home-hero-ornament'>
         <div className='w-16 h-0.5 bg-stone-200'></div>
-        <p className='text-4xl'>♞</p>
+        <Image
+          src='/logo-hero.svg'
+          alt=''
+          width={40}
+          height={40}
+          priority
+          className='w-auto h-8'
+        />
         <div className='w-16 h-0.5 bg-stone-200'></div>
       </div>
       <h2 className='home-hero-slogan'>
