@@ -10,7 +10,7 @@ const HomeHeroSection = () => {
         width={500}
         height={120}
         priority
-        className='m-auto w-auto h-9'
+        className='m-auto w-auto h-7 md:h-9'
       />
       <div className='home-hero-ornament'>
         <div className='w-16 h-0.5 bg-stone-200'></div>

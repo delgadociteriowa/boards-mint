@@ -34,7 +34,7 @@ const Navigation = () => {
     >
       <Link
         href='/'
-        className='mr-auto flex items-center font-brand text-2xl text-stone-600 no-underline z-40'
+        className='mr-auto flex items-baseline font-brand text-2xl text-stone-600 no-underline z-40'
       >
         <Image
           src='/logo-main.svg'
@@ -42,9 +42,9 @@ const Navigation = () => {
           width={180}
           height={36}
           priority
-          className='h-6 w-auto'
+          className='h-4 md:h-6 w-auto'
         />
-        <span className='inline font-texts ml-1 uppercase tracking-[1px] text-stone-600 text-[.75rem] font-semibold'>
+        <span className='inline font-texts ml-1 uppercase tracking-[1px] text-stone-600/80 text-[.75rem] font-semibold'>
           {selectedGame}
         </span>
       </Link>
