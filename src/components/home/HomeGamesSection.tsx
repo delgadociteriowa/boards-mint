@@ -22,43 +22,19 @@ const HomeGamesSection = () => {
       gameLink: 'reversi',
     },
     {
-      background: 'bg-game-tic-tac-toe',
-      title: 'tic-tac-toe',
-      paragraph: 'Defeat your rivals by forming lines. A classic.',
-      gameLink: 'tic-tac-toe',
+      background: 'bg-game-go',
+      title: 'go',
+      paragraph: 'Place stones to control the largest area on the board.',
+      gameLink: 'go',
     },
   ];
   return (
     <section className='home-games-section'>
-      <h3 className='home-title'>Play endless classics</h3>
+      {/* <h3 className='home-title'>Play endless classics</h3> */}
       <GameCardList list={games} />
       <Link href='/games' className='home-games-link'>
-        more
+        more games
       </Link>
-      <p className='home-games-text mt-10'>
-        Boards is a totally free virtual board game app and a passion project.
-        It is not affiliated with or endorsed by any trademark.
-      </p>
-      <p className='home-games-text mt-1'>
-        This site uses{' '}
-        <a
-          className='text-blue-600 hover:text-blue-500'
-          href='https://vercel.com/docs/analytics/privacy-policy'
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          Vercel Web Analytics
-        </a>{' '}
-        to anonymously measure visits. No cookies are set, users are not
-        identified or tracked. More information in{' '}
-        <Link
-          href='/info/privacy'
-          className='text-blue-600 hover:text-blue-500 font-bold'
-        >
-          privacy
-        </Link>
-        .
-      </p>
     </section>
   );
 };

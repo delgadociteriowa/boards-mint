@@ -7,9 +7,9 @@ const Home = () => {
   return (
     <>
       <HomeHeroSection />
+      <HomeGamesSection />
       <HomeMainSection />
       <HomeMessageSection />
-      <HomeGamesSection />
     </>
   );
 };

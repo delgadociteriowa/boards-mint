@@ -99,14 +99,15 @@
 }
 
 .home-games-section {
-  @apply w-[90%] mx-auto max-w-300 py-14 text-stone-600;
+  @apply w-[90%] mx-auto max-w-300 pt-1 pb-14 text-stone-600;
 }
 
 .home-games-link {
   @apply block 
-    w-40 
+    w-fit
     bg-sky-600 
-    hover:bg-sky-500 
+    hover:bg-sky-500
+    px-6 
     py-3 
     rounded-full 
     text-center 
@@ -122,5 +123,5 @@
 }
 
 .home-games-text {
-  @apply text-left text-stone-600 leading-relaxed w-full px-6;
+  @apply text-center text-stone-600 leading-relaxed w-full px-6;
 }

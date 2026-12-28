@@ -22,16 +22,16 @@ const Games = () => {
       gameLink: 'reversi',
     },
     {
-      background: 'bg-game-tic-tac-toe',
-      title: 'tic-tac-toe',
-      paragraph: 'Defeat your rivals by forming lines. A classic.',
-      gameLink: 'tic-tac-toe',
-    },
-    {
       background: 'bg-game-go',
       title: 'go',
       paragraph: 'Place stones to control the largest area on the board.',
       gameLink: 'go',
+    },
+    {
+      background: 'bg-game-tic-tac-toe',
+      title: 'tic-tac-toe',
+      paragraph: 'Defeat your rivals by forming lines. A classic.',
+      gameLink: 'tic-tac-toe',
     },
     {
       background: 'bg-game-shogi',
