@@ -1,5 +1,5 @@
 .game-cards-wrapper {
-  @apply pt-10 pb-5 flex flex-wrap justify-start gap-8 w-full mb-4;
+  @apply py-7 flex flex-wrap justify-start gap-4 w-full mb-3;
 }
 
 .game-card {

@@ -7,7 +7,7 @@
     mx-auto
     max-w-300
     h-[85%]
-    py-16
+    py-14
     text-stone-200 
     bg-stone-900 
     bg-hero-chess 
@@ -99,7 +99,7 @@
 }
 
 .home-games-section {
-  @apply w-[90%] mx-auto max-w-300 pt-1 pb-14 text-stone-600;
+  @apply w-[90%] mx-auto max-w-300 pt-0 pb-14 text-stone-600;
 }
 
 .home-games-link {

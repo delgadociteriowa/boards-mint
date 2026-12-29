@@ -30,7 +30,6 @@ const HomeGamesSection = () => {
   ];
   return (
     <section className='home-games-section'>
-      {/* <h3 className='home-title'>Play endless classics</h3> */}
       <GameCardList list={games} />
       <Link href='/games' className='home-games-link'>
         more games

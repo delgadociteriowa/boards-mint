@@ -2,7 +2,7 @@ import Navigation from './Navigation';
 
 const Header = () => {
   return (
-    <header className='pt-18'>
+    <header className='pt-15'>
       <Navigation />
     </header>
   );

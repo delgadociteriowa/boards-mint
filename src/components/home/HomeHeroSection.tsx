@@ -25,7 +25,9 @@ const HomeHeroSection = () => {
         <div className='w-16 h-0.5 bg-stone-200'></div>
       </div>
       <h2 className='home-hero-slogan'>
-        Classic board games. Anywhere, anytime.
+        Classic games. Anywhere, anytime.
+        <br />
+        Online and offline.
       </h2>
       <div className='home-hero-links-wrapper'>
         <Link href='/games' className='home-hero-link'>
