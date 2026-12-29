@@ -1,7 +1,25 @@
 /* open */
 .nav {
-  grid-template-areas: 'logo active';
+  @apply fixed top-0 left-0 right-0 z-50 w-full my-0 py-4 px-0 bg-stone-100/90 backdrop-blur-md;
 }
+
+.nav-wrapper {
+  grid-template-areas: 'logo active';
+  @apply w-[90%] max-w-300 grid grid-cols-[max-content_max-content] items-center justify-between mx-auto;
+}
+
+.nav-logo {
+  @apply mr-auto flex items-baseline font-brand text-2xl text-stone-600 no-underline z-40;
+}
+
+.nav-logo-img {
+  @apply h-4 md:h-5 w-auto;
+}
+
+.nav-game-name {
+  @apply inline font-texts ml-1 uppercase tracking-[1px] text-stone-600/80 text-[.75rem] font-semibold;
+}
+
 .nav-open {
   --close: block;
   --hamburguer: none;
@@ -18,8 +36,12 @@
   place-content: center start;
   transform: var(--transform);
   transition: transform 0.4s;
+  @apply absolute bg-stone-200/90 inset-0 z-30 py-0 pl-[5%] pr-0 grid gap-7 h-dvh md:static sm:h-0 md:p-0 md:bg-transparent md:grid-flow-col md:gap-[1em];
 }
 
+.nav__button {
+  @apply place-self-center-safe cursor-pointer z-40;
+}
 .nav__hamburguer,
 .nav__close {
   grid-area: active;
@@ -31,6 +53,13 @@
 
 .nav__close {
   display: var(--close);
+}
+
+.nav__li {
+  @apply list-none hover:text-sky-600 transition-all duration-300;
+}
+.nav__link {
+  @apply no-underline text-2xl lowercase tracking-[2px] ml-2.5 md:text-lg;
 }
 
 @media (min-width: 768px) {

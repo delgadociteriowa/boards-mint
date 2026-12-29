@@ -1,11 +1,11 @@
-import Navigation from "./Navigation";
+import Navigation from './Navigation';
 
 const Header = () => {
   return (
-    <header>
-      <Navigation/>
+    <header className='pt-18'>
+      <Navigation />
     </header>
-  )
+  );
 };
 
 export default Header;

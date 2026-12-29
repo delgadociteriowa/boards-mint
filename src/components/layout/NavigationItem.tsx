@@ -7,13 +7,11 @@ interface NavigationItemProps {
 }
 
 const NavigationItem = ({ href, text, current }: NavigationItemProps) => {
-  const linkStyle =
-    'no-underline text-2xl lowercase tracking-[2px] ml-2.5 md:text-lg';
   return (
     <li
-      className={`list-none ${current ? 'font-semibold text-sky-600' : 'text-stone-600'} hover:text-sky-600`}
+      className={`nav__li ${current ? 'font-semibold text-sky-600' : 'text-stone-600'}`}
     >
-      <Link href={href} className={`${linkStyle}`}>
+      <Link href={href} className='nav__link'>
         {text}
       </Link>
     </li>
