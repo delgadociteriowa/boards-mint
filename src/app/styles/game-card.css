@@ -1,9 +1,9 @@
 .game-cards-wrapper {
-  @apply py-7 flex flex-wrap justify-start gap-4 w-full mb-3;
+  @apply py-7 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 w-full mb-3;
 }
 
 .game-card {
-  @apply relative isolate overflow-hidden h-75 p-6 bg-stone-900 rounded-3xl flex flex-col w-62.5 grow shadow-md/30;
+  @apply relative isolate overflow-hidden h-75 p-6 bg-stone-900 rounded-3xl flex flex-col w-full shadow-md/30;
 }
 
 .game-card-background {
