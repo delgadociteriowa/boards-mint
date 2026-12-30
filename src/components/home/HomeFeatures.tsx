@@ -28,13 +28,13 @@ const HomeFeatures = () => {
       icon: MobileIcon,
       altText: 'Mobile icon',
       title: 'Play Anywhere',
-      paragraph: 'Play on mobile, tablet or desktop',
+      paragraph: 'With your phone, tablet or PC. Online or offline.',
     },
   ];
 
   return (
     <section className='home-features-section appear__main__element'>
-      <h3 className='home-title'>Boards makes it easy</h3>
+      <h3 className='home-title'>Made for Everyone</h3>
       <div className='home-features-wrapper'>
         {features.map((feature) => (
           <FeatureCard

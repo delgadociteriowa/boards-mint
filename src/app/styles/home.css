@@ -1,5 +1,5 @@
 .home-title {
-  @apply text-center text-4xl tracking-[1px] mb-8 text-stone-700;
+  @apply text-center text-4xl mb-8 text-stone-700;
 }
 
 .home-hero-section {
@@ -59,7 +59,7 @@
 }
 
 .home-features-section {
-  @apply w-[90%] mt-8 mx-auto max-w-300 pt-8 pb-14 text-stone-600;
+  @apply w-full mt-8 mx-auto  py-12 text-stone-600 bg-teal-800/10;
 }
 
 .home-features-wrapper {
@@ -75,7 +75,7 @@
 }
 
 .home-message-section {
-  @apply py-14 px-10 bg-teal-800/10 text-stone-600;
+  @apply py-14 px-10  text-stone-600;
 }
 
 .home-message-link {
@@ -99,7 +99,7 @@
 }
 
 .home-games-section {
-  @apply w-[90%] mx-auto max-w-300 pt-0 pb-14 text-stone-600;
+  @apply w-[90%] mx-auto max-w-300 pt-0 pb-0 text-stone-600;
 }
 
 .home-games-link {
