@@ -63,7 +63,7 @@
 }
 
 .home-features-wrapper {
-  @apply py-5 flex flex-wrap justify-center gap-16;
+  @apply py-14 flex flex-wrap justify-center gap-16;
 }
 
 .home-features-figure {
@@ -75,14 +75,15 @@
 }
 
 .home-message-section {
-  @apply py-14 px-10  text-stone-600;
+  @apply py-6 px-10  text-stone-600;
 }
 
 .home-message-link {
   @apply block
-    w-40
+    w-fit
     bg-stone-100 
-    hover:bg-stone-50 
+    hover:bg-stone-50
+    px-6  
     py-3 
     rounded-full 
     text-center 

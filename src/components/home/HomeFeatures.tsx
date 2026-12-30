@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ChessIcon from '../../assets/chess-board-solid.svg';
 import HandHeartIcon from '../../assets/hand-holding-heart-solid.svg';
 import MobileIcon from '../../assets/mobile-screen-solid.svg';
@@ -35,6 +36,10 @@ const HomeFeatures = () => {
   return (
     <section className='home-features-section appear__main__element'>
       <h3 className='home-title'>Made for Everyone</h3>
+      <p className='text-center text-xl mb-6 mx-4'>
+        Boards is a free and accesible platform with
+        <br /> your favorite classic board games in a virtual version.
+      </p>
       <div className='home-features-wrapper'>
         {features.map((feature) => (
           <FeatureCard
@@ -46,6 +51,9 @@ const HomeFeatures = () => {
           />
         ))}
       </div>
+      <Link href='/info/about' className='home-message-link'>
+        know more
+      </Link>
     </section>
   );
 };
